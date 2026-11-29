@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>입고 캘린더 · dossumthing</title>
+<meta name="description" content="두썸띵 품절 상품이 언제 다시 들어오는지 알려드려요.">
+<meta property="og:title" content="입고 캘린더 · dossumthing">
+<meta property="og:description" content="품절된 옵션이 언제 다시 들어오는지 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dossumthing.com/restock/">
+<meta property="og:image" content="https://dossumthing.com/og.png">
+<link rel="canonical" href="https://dossumthing.com/restock/">
+<meta name="theme-color" content="#EAEAEA">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-subset.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EAEAEA;
+    --ink: #231815;
+    --muted: #7d7875;
+    --line: #b9b5b2;
+    --accent: #F04E2A;
+    --accent-soft: rgba(240, 78, 42, .08);
+    --en: "Poppins", "Pretendard", sans-serif;
+    --ko: "Pretendard", -apple-system, sans-serif;
+    --num: "Source Sans 3", "Pretendard", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .09 0 0 0 0 .08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: var(--ko);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  main { max-width: 440px; margin: 0 auto; padding: 30px 24px 40px; min-height: 100svh; display: flex; flex-direction: column; }
+  a { color: inherit; }
+
+  /* 머리 */
+  header { text-align: center; }
+  .home { display: inline-block; }
+  .logo { display: block; width: 96px; height: auto; margin: 0 auto 10px; }
+  h1 { margin: 0; font: italic 400 25.5px/1.2 var(--en); letter-spacing: -.01em; }
+  .lede { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; }
+
+  /* 작은 궤도: 제목 아래 장식 */
+  .mini-orbit { display: block; width: 140px; height: 46px; margin: 18px auto 0; overflow: visible; }
+  .mini-orbit ellipse { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .mini-orbit .far { opacity: .4; }
+  .mini-orbit .star { fill: var(--accent); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; }
+
+  /* 공지 */
+  .notice { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+  .notice svg { width: 11px; height: 11px; fill: none; stroke: var(--accent); stroke-width: 1; stroke-linejoin: miter; }
+
+  /* 섹션 이름표 */
+  .tag { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 400 12px var(--num); color: var(--muted); letter-spacing: .04em; }
+  .tag::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  section { margin-top: 36px; }
+
+  /* 달력 */
+  .cal-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .cal-title { font: italic 400 19px var(--en); }
+  .cal-title small { margin-left: 6px; font: 300 13px var(--num); font-style: normal; color: var(--muted); }
+  .cal-nav { display: flex; gap: 2px; }
+  .cal-nav button {
+    width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; border-radius: 2px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .cal-nav button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .cal-nav button:disabled { color: var(--line); cursor: default; }
+  .cal-nav button:not(:disabled):hover { color: var(--accent); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; text-align: center; }
+  .cal-grid .dow { padding-bottom: 6px; font: 400 11px var(--num); color: var(--muted); letter-spacing: .04em; }
+  .day {
+    position: relative; display: flex; align-items: center; justify-content: center; height: 42px; padding: 0; border: 1px solid transparent; border-radius: 2px; background: none;
+    font: 400 14px var(--num); color: var(--ink); -webkit-tap-highlight-color: transparent;
+  }
+  .day.out { visibility: hidden; }
+  .day.past { color: var(--line); }
+  .day.sun { color: var(--muted); }
+  .day.today::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--ink); }
+  .day.has { cursor: pointer; font-weight: 600; }
+  .day.has .st { position: absolute; top: 5px; right: calc(50% - 15px); width: 9px; height: 9px; fill: var(--accent); }
+  .day.has:hover { border-color: var(--line); }
+  .day.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .day:focus-visible { outline: 1.5px solid var(--accent); outline-offset: -1px; }
+
+  /* 목록 */
+  .search { position: relative; margin-bottom: 8px; }
+  .search svg { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px; fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; }
+  .search input {
+    width: 100%; padding: 9px 0 9px 24px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none;
+    font: 400 14px var(--ko); color: var(--ink); outline: none;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { border-bottom-color: var(--ink); }
+  .filter-note { display: none; align-items: center; justify-content: space-between; margin: 10px 0 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px; font-size: 12.5px; }
+  .filter-note.show { display: flex; }
+  .filter-note button { border: 0; background: none; padding: 0 0 0 10px; font: 400 12px var(--num); color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+  .group { padding: 18px 0 4px; border-bottom: 1px solid var(--line); }
+  .group:last-child { border-bottom: 0; }
+  .g-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .g-date { font: 600 16px var(--num); letter-spacing: .01em; }
+  .g-dow { font: 400 12px var(--num); color: var(--muted); }
+  .g-left { margin-left: auto; font: 400 12px var(--num); color: var(--muted); }
+  .g-left.soon { color: var(--accent); }
+  .g-label { font-size: 14px; font-weight: 500; }
+  .g-sub { font: 400 12px var(--num); color: var(--muted); }
+  .g-note { margin: -2px 0 10px; font-size: 12.5px; color: var(--muted); }
+
+  .prod { margin: 0 0 14px; }
+  .prod a.p-name { display: inline-flex; align-items: flex-start; gap: 4px; font-size: 14px; font-weight: 500; line-height: 1.45; text-decoration: none; word-break: keep-all; }
+  .prod a.p-name svg { flex: none; width: 13px; height: 13px; margin-top: 3px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+  .prod a.p-name:hover { color: var(--accent); }
+  .prod ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  .prod li { position: relative; padding-left: 12px; font-size: 13px; line-height: 1.7; }
+  .prod li::before { content: ""; position: absolute; left: 1px; top: .78em; width: 5px; height: 1px; background: var(--ink); }
+  .prod .badge { display: inline-block; margin-left: 8px; padding: 0 6px; border: 1px solid var(--ink); border-radius: 2px; font: 400 11px/1.6 var(--ko); color: var(--ink); vertical-align: 1px; }
+  .prod .memo { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .group.done .prod, .group.done .g-label { color: var(--muted); }
+  .group.done .prod li::before { background: var(--muted); }
+
+  .empty { padding: 28px 0; text-align: center; font-size: 13px; color: var(--muted); }
+
+  footer { margin-top: auto; padding-top: 48px; text-align: center; font-size: 12px; line-height: 1.7; color: var(--muted); }
+  footer .upd { font: 400 11.5px var(--num); letter-spacing: .02em; }
+  footer .back { display: inline-block; margin-top: 14px; font: 400 12px var(--num); letter-spacing: .04em; text-decoration: none; color: var(--ink); }
+  footer .back:hover { color: var(--accent); }
+
+  @media (min-width: 720px) {
+    main { max-width: 520px; padding-top: 64px; }
+    h1 { font-size: 29px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="home" href="../" aria-label="두썸띵 처음으로"><img class="logo" src="../logo.svg" alt="dossumthing" width="760" height="170"></a>
+    <h1>Restock calendar</h1>
+    <p class="lede">품절된 옵션이 언제 다시 들어오는지 확인해 보세요.</p>
+    <p class="notice"><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.5 1.2-1.2 5.5 0 1.2 1.2 0 5.5-1.2 1.2-5.5 0-1.2-1.2z"/></svg>입고는 항상 오후에 돼요</p>
+    <svg class="mini-orbit" viewBox="0 0 140 46" aria-hidden="true">
+      <ellipse class="far" cx="70" cy="23" rx="66" ry="15" transform="rotate(-6 70 23)"/>
+      <ellipse cx="70" cy="23" rx="52" ry="20" transform="rotate(9 70 23)"/>
+      <path class="star" transform="translate(118 30) scale(.62)" d="M0-9 1.6-3.9 6.4-6.4 3.9-1.6 9 0 3.9 1.6 6.4 6.4 1.6 3.9 0 9-1.6 3.9-6.4 6.4-3.9 1.6-9 0-3.9-1.6-6.4-6.4-1.6-3.9z"/>
+    </svg>
+  </header>
+
+  <section aria-labelledby="cal-label">
+    <p class="tag" id="cal-label">calendar</p>
+    <div class="cal-head">
+      <div class="cal-title" id="cal-title" aria-live="polite"></div>
+      <div class="cal-nav">
+        <button type="button" id="prev" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="next" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="cal-grid" id="cal" role="grid"></div>
+  </section>
+
+  <section aria-labelledby="list-label">
+    <p class="tag" id="list-label">restock</p>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6"/></svg>
+      <input type="search" id="q" placeholder="상품이나 옵션 이름으로 찾기" autocomplete="off">
+    </label>
+    <div class="filter-note" id="filter-note" role="status"><span id="filter-text"></span><button type="button" id="filter-clear">전체 보기</button></div>
+    <div id="list"></div>
+  </section>
+
+  <footer>
+    입고 일정은 조금 바뀔 수 있어요.<br>
+    <span class="upd" id="updated"></span><br>
+    <a class="back" href="../">← dossumthing</a>
+  </footer>
+</main>
+<script src="restock.js"></script>
+</body>
+</html>

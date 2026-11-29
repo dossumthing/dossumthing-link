@@ -1,0 +1,173 @@
+/* 입고 캘린더: ../data/restock.json 을 읽어 달력과 목록을 그린다.
+   데이터는 스토어 허브의 「올리기」가 만든다. 형식:
+   { updated, items: [{ product, url, option, eta: "YYYY-MM-DD" | null, memo, status: "waiting" | "renewal" | "discontinued" | "arrived" }] }
+   renewal = 단종 예정([Bye]) 상품. 리뉴얼 후 돌아온다는 안내와 함께 따로 묶는다.
+   discontinued = 진짜 단종((단종)) 상품·옵션. "아쉽지만 단종이에요"와 함께 회색으로 묶는다. */
+(function () {
+  'use strict';
+  var DOW_EN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  var MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var STAR = 'M0-9 1.6-3.9 6.4-6.4 3.9-1.6 9 0 3.9 1.6 6.4 6.4 1.6 3.9 0 9-1.6 3.9-6.4 6.4-3.9 1.6-9 0-3.9-1.6-6.4-6.4-1.6-3.9z';
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8"/><path d="M9.5 8H16v6.5"/></svg>';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var items = [], byDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function monthKey(d) { return d.getFullYear() * 12 + d.getMonth(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dayLeft(s) {
+    var n = Math.round((parse(s) - today()) / 86400000);
+    if (n < 0) return { t: '준비 중', soon: true };
+    if (n === 0) return { t: '오늘 오후', soon: true };
+    if (n === 1) return { t: '내일', soon: true };
+    return { t: n + '일 후', soon: n <= 2 };
+  }
+
+  /* ---------- 달력 ---------- */
+  function renderCal() {
+    var y = view.getFullYear(), m = view.getMonth();
+    $('cal-title').innerHTML = MONTH_EN[m] + '<small>' + y + '</small>';
+    $('prev').disabled = monthKey(view) <= minMonth;
+    $('next').disabled = monthKey(view) >= maxMonth;
+
+    var html = DOW_EN.map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
+    var first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate(), t = ymd(today());
+    for (var i = 0; i < first.getDay(); i++) html += '<span class="day out"></span>';
+    for (var d = 1; d <= last; d++) {
+      var key = y + '-' + pad(m + 1) + '-' + pad(d), cls = ['day'], has = byDate[key];
+      var date = new Date(y, m, d);
+      if (date.getDay() === 0) cls.push('sun');
+      if (key < t) cls.push('past');
+      if (key === t) cls.push('today');
+      if (has) cls.push('has');
+      if (key === selected) cls.push('sel');
+      if (has) {
+        html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '" aria-pressed="' + (key === selected) + '" aria-label="' + (m + 1) + '월 ' + d + '일 입고 ' + has + '개">' + d +
+          '<svg class="st" viewBox="-9 -9 18 18" aria-hidden="true"><path d="' + STAR + '"/></svg></button>';
+      } else {
+        html += '<span class="' + cls.join(' ') + '">' + d + '</span>';
+      }
+    }
+    $('cal').innerHTML = html;
+  }
+
+  /* ---------- 목록 ---------- */
+  function groupProducts(list) {
+    var order = [], map = {};
+    list.forEach(function (it) {
+      var k = it.product + '|' + (it.url || '');
+      if (!map[k]) { map[k] = { product: it.product, url: it.url, rows: [] }; order.push(map[k]); }
+      map[k].rows.push(it);
+    });
+    return order;
+  }
+  function prodHtml(p) {
+    var name = esc(p.product);
+    var head = p.url ? '<a class="p-name" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
+                     : '<span class="p-name">' + name + '</span>';
+    var rows = p.rows.filter(function (r) { return r.option || r.memo || r.status === 'arrived'; }).map(function (r) {
+      var badge = '';
+      if (r.status === 'arrived') {
+        var on = r.arrived_on || r.eta, d = on ? parse(on) : null;
+        badge = '<span class="badge">입고 완료' + (d ? ' · ' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) : '') + '</span>';
+      }
+      return '<li>' + (r.option ? esc(r.option) : '전체 옵션') + badge + (r.memo ? '<span class="memo">' + esc(r.memo) + '</span>' : '') + '</li>';
+    }).join('');
+    return '<div class="prod">' + head + (rows ? '<ul>' + rows + '</ul>' : '') + '</div>';
+  }
+  function renderList() {
+    var q = query.trim().toLowerCase();
+    var list = items.filter(function (it) {
+      if (selected && it.eta !== selected) return false;
+      if (q && (it.product + ' ' + (it.option || '') + ' ' + (it.memo || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+
+    var dated = {}, dates = [], tbd = [], renewal = [], gone = [], done = [];
+    list.forEach(function (it) {
+      if (it.status === 'arrived') done.push(it);
+      else if (it.status === 'discontinued') gone.push(it);
+      else if (it.status === 'renewal') renewal.push(it);
+      else if (it.eta) { if (!dated[it.eta]) { dated[it.eta] = []; dates.push(it.eta); } dated[it.eta].push(it); }
+      else tbd.push(it);
+    });
+    dates.sort();
+
+    var html = dates.map(function (k) {
+      var d = parse(k), left = dayLeft(k);
+      return '<div class="group"><div class="g-head"><span class="g-date">' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + '</span>' +
+        '<span class="g-dow">' + DOW_EN[d.getDay()] + '</span><span class="g-left' + (left.soon ? ' soon' : '') + '">' + left.t + '</span></div>' +
+        groupProducts(dated[k]).map(prodHtml).join('') + '</div>';
+    }).join('');
+    if (tbd.length) html += '<div class="group"><div class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span></div>' + groupProducts(tbd).map(prodHtml).join('') + '</div>';
+    if (renewal.length) html += '<div class="group"><div class="g-head"><span class="g-label">리뉴얼 준비 중</span><span class="g-sub">coming back</span></div>' +
+      '<p class="g-note">디자인 리뉴얼 후 새로운 모습으로 돌아올 거예요!</p>' + groupProducts(renewal).map(prodHtml).join('') + '</div>';
+    if (gone.length) html += '<div class="group done"><div class="g-head"><span class="g-label">단종</span><span class="g-sub">goodbye</span></div>' +
+      '<p class="g-note">아쉽지만 단종이에요.</p>' + groupProducts(gone).map(prodHtml).join('') + '</div>';
+    if (done.length) html += '<div class="group done"><div class="g-head"><span class="g-label">입고 완료</span><span class="g-sub">landed</span></div>' + groupProducts(done).map(prodHtml).join('') + '</div>';
+    if (!html) html = '<p class="empty">' + (q || selected ? '찾는 상품이 없어요.' : '지금은 기다리는 입고가 없어요.') + '</p>';
+    $('list').innerHTML = html;
+
+    var note = $('filter-note');
+    if (selected) {
+      var s = parse(selected);
+      $('filter-text').textContent = (s.getMonth() + 1) + '월 ' + s.getDate() + '일 입고만 보고 있어요';
+      note.classList.add('show');
+    } else note.classList.remove('show');
+  }
+
+  /* ---------- 시작 ---------- */
+  /* 입고 완료는 입고 다음 날까지만 보인다. 허브에서 다시 올리지 않아도 사라지게 여기서도 거른다. */
+  function stillShown(it) {
+    if (it.status !== 'arrived') return true;
+    var on = it.arrived_on || it.eta;
+    if (!on) return true;
+    var until = parse(on); until.setDate(until.getDate() + 1);
+    return today() <= until;
+  }
+
+  function start(data) {
+    items = ((data && data.items) || []).filter(stillShown);
+    byDate = {};
+    var t = ymd(today()), months = [monthKey(today())], firstUpcoming = null;
+    items.forEach(function (it) {
+      if (!it.eta || it.status === 'arrived') return;
+      byDate[it.eta] = (byDate[it.eta] || 0) + 1;
+      var d = parse(it.eta); months.push(monthKey(d));
+      if (it.eta >= t && (!firstUpcoming || it.eta < firstUpcoming)) firstUpcoming = it.eta;
+    });
+    minMonth = Math.min.apply(null, months);
+    maxMonth = Math.max(Math.max.apply(null, months), monthKey(today()) + 1);
+    var startAt = firstUpcoming ? parse(firstUpcoming) : today();
+    view = new Date(startAt.getFullYear(), startAt.getMonth(), 1);
+
+    if (data && data.updated) {
+      var u = new Date(data.updated);
+      if (!isNaN(u)) $('updated').textContent = 'updated ' + pad(u.getMonth() + 1) + '.' + pad(u.getDate()) + ' ' + pad(u.getHours()) + ':' + pad(u.getMinutes());
+    }
+    renderCal(); renderList();
+  }
+
+  $('prev').addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCal(); });
+  $('next').addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); });
+  $('cal').addEventListener('click', function (e) {
+    var b = e.target.closest('.day.has'); if (!b) return;
+    selected = selected === b.dataset.date ? null : b.dataset.date;
+    renderCal(); renderList();
+    if (selected) $('list-label').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('filter-clear').addEventListener('click', function () { selected = null; renderCal(); renderList(); });
+  $('q').addEventListener('input', function (e) { query = e.target.value; renderList(); });
+
+  fetch('../data/restock.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(start)
+    .catch(function () {
+      start({ items: [] });
+      $('list').innerHTML = '<p class="empty">입고 일정을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
+    });
+})();
