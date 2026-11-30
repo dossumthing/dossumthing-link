@@ -3,7 +3,7 @@
    { updated, items: [{ product, url, option, eta: "YYYY-MM-DD" | null, memo, status: "waiting" | "renewal" | "discontinued" | "arrived" }] }
    renewal = 단종 예정([Bye]) 상품. 리뉴얼 후 돌아온다는 안내와 함께 따로 묶는다.
    discontinued = 진짜 단종((단종)) 상품·옵션. "아쉽지만 단종이에요"와 함께 회색으로 묶는다.
-   launch = 신규 디자인 런칭(eta = 런칭일). 달력엔 빈 별, 목록 맨 위 「새 디자인」. 런칭일 뒤 7일까지만 보인다. */
+   launch = 신규 디자인 런칭(eta = 런칭일, options = 연결한 옵션 이름 목록·없을 수 있음). 달력엔 빈 별, 목록 맨 위 「새 디자인」. 런칭일 뒤 7일까지만 보인다. */
 (function () {
   'use strict';
   var DOW_EN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -90,14 +90,15 @@
     var name = esc(it.product);
     var head = it.url ? '<a class="p-name" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
                       : '<span class="p-name">' + name + '</span>';
+    var opts = (it.options || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
     return '<div class="prod launch">' + head + '<span class="badge new' + (n <= 0 ? ' out' : '') + '">' + when + '</span>' +
-      (it.memo ? '<span class="memo">' + esc(it.memo) + '</span>' : '') + '</div>';
+      (it.memo ? '<span class="memo">' + esc(it.memo) + '</span>' : '') + (opts ? '<ul>' + opts + '</ul>' : '') + '</div>';
   }
   function renderList() {
     var q = query.trim().toLowerCase();
     var list = items.filter(function (it) {
       if (selected && it.eta !== selected) return false;
-      if (q && (it.product + ' ' + (it.option || '') + ' ' + (it.memo || '')).toLowerCase().indexOf(q) < 0) return false;
+      if (q && (it.product + ' ' + (it.option || '') + ' ' + (it.memo || '') + ' ' + (it.options || []).join(' ')).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
 
