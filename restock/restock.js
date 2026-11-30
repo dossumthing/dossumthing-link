@@ -116,6 +116,8 @@
     launch.sort(function (a, b) { return a.eta < b.eta ? -1 : a.eta > b.eta ? 1 : 0; });
     var html = launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
       launch.map(launchHtml).join('') + '</div>' : '';
+    // 재입고(날짜별) 묶음 위에 제목 한 줄: 신규 런칭과 구분
+    if (dates.length) html += '<div class="sec-head"><span class="g-label">재입고 예정</span><span class="g-sub">restock</span></div>';
     html += dates.map(function (k) {
       var d = parse(k), left = dayLeft(k);
       return '<div class="group"><div class="g-head"><span class="g-date">' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + '</span>' +
@@ -174,6 +176,9 @@
       var u = new Date(data.updated);
       if (!isNaN(u)) $('updated').textContent = 'updated ' + pad(u.getMonth() + 1) + '.' + pad(u.getDate()) + ' ' + pad(u.getHours()) + ':' + pad(u.getMinutes());
     }
+    var hasLaunch = Object.keys(launchByDate).length > 0;
+    $('legend-launch').hidden = !hasLaunch;
+    $('legend').hidden = !hasLaunch;  // 런칭이 없으면 별 하나뿐이라 범례가 필요 없다
     renderCal(); renderList();
   }
 
