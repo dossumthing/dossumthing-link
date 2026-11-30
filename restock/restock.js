@@ -2,7 +2,8 @@
    데이터는 스토어 허브의 「올리기」가 만든다. 형식:
    { updated, items: [{ product, url, option, eta: "YYYY-MM-DD" | null, memo, status: "waiting" | "renewal" | "discontinued" | "arrived" }] }
    renewal = 단종 예정([Bye]) 상품. 리뉴얼 후 돌아온다는 안내와 함께 따로 묶는다.
-   discontinued = 진짜 단종((단종)) 상품·옵션. "아쉽지만 단종이에요"와 함께 회색으로 묶는다. */
+   discontinued = 진짜 단종((단종)) 상품·옵션. "아쉽지만 단종이에요"와 함께 회색으로 묶는다.
+   launch = 신규 디자인 런칭(eta = 런칭일). 달력엔 빈 별, 목록 맨 위 「새 디자인」. 런칭일 뒤 7일까지만 보인다. */
 (function () {
   'use strict';
   var DOW_EN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -11,7 +12,8 @@
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8"/><path d="M9.5 8H16v6.5"/></svg>';
 
   var $ = function (id) { return document.getElementById(id); };
-  var items = [], byDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
+  var LAUNCH_SHOW_DAYS = 7;
+  var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -38,16 +40,19 @@
     var first = new Date(y, m, 1), last = new Date(y, m + 1, 0).getDate(), t = ymd(today());
     for (var i = 0; i < first.getDay(); i++) html += '<span class="day out"></span>';
     for (var d = 1; d <= last; d++) {
-      var key = y + '-' + pad(m + 1) + '-' + pad(d), cls = ['day'], has = byDate[key];
+      var key = y + '-' + pad(m + 1) + '-' + pad(d), cls = ['day'], rs = byDate[key], ln = launchByDate[key], has = rs || ln;
       var date = new Date(y, m, d);
       if (date.getDay() === 0) cls.push('sun');
       if (key < t) cls.push('past');
       if (key === t) cls.push('today');
       if (has) cls.push('has');
+      if (ln) cls.push('launch');
       if (key === selected) cls.push('sel');
       if (has) {
-        html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '" aria-pressed="' + (key === selected) + '" aria-label="' + (m + 1) + '월 ' + d + '일 입고 ' + has + '개">' + d +
-          '<svg class="st" viewBox="-9 -9 18 18" aria-hidden="true"><path d="' + STAR + '"/></svg></button>';
+        var what = [rs ? '입고 ' + rs + '개' : '', ln ? '새 디자인 출시 ' + ln + '개' : ''].filter(Boolean).join(', ');
+        html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '" aria-pressed="' + (key === selected) + '" aria-label="' + (m + 1) + '월 ' + d + '일 ' + what + '">' + d +
+          (rs ? '<svg class="st" viewBox="-9 -9 18 18" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') +
+          (ln ? '<svg class="lst" viewBox="-10 -10 20 20" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') + '</button>';
       } else {
         html += '<span class="' + cls.join(' ') + '">' + d + '</span>';
       }
@@ -79,6 +84,15 @@
     }).join('');
     return '<div class="prod">' + head + (rows ? '<ul>' + rows + '</ul>' : '') + '</div>';
   }
+  function launchHtml(it) {
+    var d = parse(it.eta), n = Math.round((d - today()) / 86400000), md = pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+    var when = n > 1 ? md + ' 출시 · ' + n + '일 후' : n === 1 ? md + ' 출시 · 내일' : n === 0 ? '오늘 출시' : '출시 · ' + md;
+    var name = esc(it.product);
+    var head = it.url ? '<a class="p-name" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
+                      : '<span class="p-name">' + name + '</span>';
+    return '<div class="prod launch">' + head + '<span class="badge new' + (n <= 0 ? ' out' : '') + '">' + when + '</span>' +
+      (it.memo ? '<span class="memo">' + esc(it.memo) + '</span>' : '') + '</div>';
+  }
   function renderList() {
     var q = query.trim().toLowerCase();
     var list = items.filter(function (it) {
@@ -87,9 +101,10 @@
       return true;
     });
 
-    var dated = {}, dates = [], tbd = [], renewal = [], gone = [], done = [];
+    var dated = {}, dates = [], tbd = [], renewal = [], gone = [], done = [], launch = [];
     list.forEach(function (it) {
-      if (it.status === 'arrived') done.push(it);
+      if (it.status === 'launch') launch.push(it);
+      else if (it.status === 'arrived') done.push(it);
       else if (it.status === 'discontinued') gone.push(it);
       else if (it.status === 'renewal') renewal.push(it);
       else if (it.eta) { if (!dated[it.eta]) { dated[it.eta] = []; dates.push(it.eta); } dated[it.eta].push(it); }
@@ -97,7 +112,10 @@
     });
     dates.sort();
 
-    var html = dates.map(function (k) {
+    launch.sort(function (a, b) { return a.eta < b.eta ? -1 : a.eta > b.eta ? 1 : 0; });
+    var html = launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">새 디자인</span><span class="g-sub">new</span></div>' +
+      launch.map(launchHtml).join('') + '</div>' : '';
+    html += dates.map(function (k) {
       var d = parse(k), left = dayLeft(k);
       return '<div class="group"><div class="g-head"><span class="g-date">' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + '</span>' +
         '<span class="g-dow">' + DOW_EN[d.getDay()] + '</span><span class="g-left' + (left.soon ? ' soon' : '') + '">' + left.t + '</span></div>' +
@@ -115,7 +133,7 @@
     var note = $('filter-note');
     if (selected) {
       var s = parse(selected);
-      $('filter-text').textContent = (s.getMonth() + 1) + '월 ' + s.getDate() + '일 입고만 보고 있어요';
+      $('filter-text').textContent = (s.getMonth() + 1) + '월 ' + s.getDate() + '일 일정만 보고 있어요';
       note.classList.add('show');
     } else note.classList.remove('show');
   }
@@ -123,6 +141,11 @@
   /* ---------- 시작 ---------- */
   /* 입고 완료는 입고 다음 날까지만 보인다. 허브에서 다시 올리지 않아도 사라지게 여기서도 거른다. */
   function stillShown(it) {
+    if (it.status === 'launch') {
+      if (!it.eta) return false;
+      var end = parse(it.eta); end.setDate(end.getDate() + LAUNCH_SHOW_DAYS);
+      return today() <= end;
+    }
     if (it.status !== 'arrived') return true;
     var on = it.arrived_on || it.eta;
     if (!on) return true;
@@ -132,11 +155,12 @@
 
   function start(data) {
     items = ((data && data.items) || []).filter(stillShown);
-    byDate = {};
+    byDate = {}; launchByDate = {};
     var t = ymd(today()), months = [monthKey(today())], firstUpcoming = null;
     items.forEach(function (it) {
       if (!it.eta || it.status === 'arrived') return;
-      byDate[it.eta] = (byDate[it.eta] || 0) + 1;
+      if (it.status === 'launch') launchByDate[it.eta] = (launchByDate[it.eta] || 0) + 1;
+      else byDate[it.eta] = (byDate[it.eta] || 0) + 1;
       var d = parse(it.eta); months.push(monthKey(d));
       if (it.eta >= t && (!firstUpcoming || it.eta < firstUpcoming)) firstUpcoming = it.eta;
     });
