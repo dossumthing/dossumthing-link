@@ -112,11 +112,11 @@
   .group { padding: 18px 0 4px; border-bottom: 1px solid var(--line); }
   .group:last-child { border-bottom: 0; }
   .g-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-  .g-date { font: 600 16px var(--num); letter-spacing: .01em; }
+  .g-date { font: 600 16px var(--num); letter-spacing: .01em; color: var(--accent); }
   .g-dow { font: 400 12px var(--num); color: var(--muted); }
-  .g-left { margin-left: auto; font: 400 12px var(--num); color: var(--muted); }
+  .g-left { margin-left: auto; font: 400 12px var(--num); color: var(--accent); }
   .g-left.soon { color: var(--accent); }
-  .g-label { font-size: 14px; font-weight: 500; }
+  .g-label { font-size: 14px; font-weight: 500; color: var(--accent); }
   .g-sub { font: 400 12px var(--num); color: var(--muted); }
   .g-note { margin: -2px 0 10px; font-size: 12.5px; color: var(--muted); }
 
@@ -155,9 +155,22 @@
     <p class="notice"><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0-5.5 1.2-1.2 5.5 0 1.2 1.2 0 5.5-1.2 1.2-5.5 0-1.2-1.2z"/></svg>입고는 항상 오후에 돼요</p>
     <svg class="mini-orbit" viewBox="0 0 140 46" aria-hidden="true">
       <ellipse class="far" cx="70" cy="23" rx="66" ry="15" transform="rotate(-6 70 23)"/>
-      <ellipse cx="70" cy="23" rx="52" ry="20" transform="rotate(9 70 23)"/>
-      <path class="star" transform="translate(118 30) scale(.62)" d="M0-9 1.6-3.9 6.4-6.4 3.9-1.6 9 0 3.9 1.6 6.4 6.4 1.6 3.9 0 9-1.6 3.9-6.4 6.4-3.9 1.6-9 0-3.9-1.6-6.4-6.4-1.6-3.9z"/>
+      <g transform="rotate(9 70 23)">
+        <ellipse cx="70" cy="23" rx="52" ry="20"/>
+        <g id="mini-star"><path class="star" transform="scale(.62)" d="M0-9 1.6-3.9 6.4-6.4 3.9-1.6 9 0 3.9 1.6 6.4 6.4 1.6 3.9 0 9-1.6 3.9-6.4 6.4-3.9 1.6-9 0-3.9-1.6-6.4-6.4-1.6-3.9z"/></g>
+      </g>
     </svg>
+    <script>
+    (function () {
+      var g = document.getElementById("mini-star"), t = 0, last = 0, reduce = false;
+      try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      function place() { g.setAttribute("transform", "translate(" + (70 + 52 * Math.cos(t)).toFixed(2) + " " + (23 + 20 * Math.sin(t)).toFixed(2) + ")"); }
+      t = 0.35; place();
+      if (reduce) return;
+      function frame(now) { if (last) t -= (now - last) / 16000 * 2 * Math.PI; last = now; place(); requestAnimationFrame(frame); }
+      requestAnimationFrame(frame);
+    })();
+    </script>
   </header>
 
   <section aria-labelledby="cal-label">
