@@ -1,30 +1,6 @@
 {
-  "updated": "2026-11-30T08:22:41+09:00",
+  "updated": "2026-11-30T13:16:20+09:00",
   "items": [
-    {
-      "product": "A7 6공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
-      "option": "01 먼슬리 · 내추럴",
-      "eta": "2026-12-04",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 6공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
-      "option": "02 먼슬리 가로형 · 내추럴",
-      "eta": "2026-12-04",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "09 작은 글씨 데일리 · 내추럴",
-      "eta": "2026-12-07",
-      "memo": "",
-      "status": "waiting"
-    },
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
@@ -76,7 +52,47 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "07 먼슬리 트래커 가로형 · 내추럴",
+      "option": "07 먼슬리 트래커 가로형 · 화이트",
+      "eta": "2026-12-03",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "09 데일리 가로형 · 화이트",
+      "eta": "2026-12-03",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "10 데일리 투두리스트 · 내추럴",
+      "eta": "2026-12-03",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
+      "url": "https://smartstore.naver.com/dossumthing/products/12510552168",
+      "option": "",
+      "eta": "2026-12-03",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "01 먼슬리 · 내추럴",
+      "eta": "2026-12-04",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "02 먼슬리 가로형 · 내추럴",
       "eta": "2026-12-04",
       "memo": "",
       "status": "waiting"
@@ -84,8 +100,8 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "07 먼슬리 트래커 가로형 · 화이트",
-      "eta": "2026-12-03",
+      "option": "07 먼슬리 트래커 가로형 · 내추럴",
+      "eta": "2026-12-04",
       "memo": "",
       "status": "waiting"
     },
@@ -98,10 +114,26 @@
       "status": "waiting"
     },
     {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "09 데일리 가로형 · 화이트",
-      "eta": "2026-12-03",
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "01 먼슬리 · 화이트",
+      "eta": "2026-12-07",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "07 하프 데일리 · 화이트",
+      "eta": "2026-12-07",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "09 작은 글씨 데일리 · 내추럴",
+      "eta": "2026-12-07",
       "memo": "",
       "status": "waiting"
     },
@@ -122,12 +154,12 @@
       "status": "waiting"
     },
     {
-      "product": "모듈러 다이어리 파츠 - PVC 커버",
-      "url": "https://smartstore.naver.com/dossumthing/products/12809407707",
+      "product": "모듈러 다이어리 속지 - 먼슬리 노트",
+      "url": "https://smartstore.naver.com/dossumthing/products/12900820978",
       "option": "",
       "eta": null,
       "memo": "",
-      "status": "discontinued"
+      "status": "waiting"
     },
     {
       "product": "모듈러 다이어리 속지 - 먼슬리 와이드",
@@ -146,20 +178,12 @@
       "status": "renewal"
     },
     {
-      "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
-      "url": "https://smartstore.naver.com/dossumthing/products/12510552168",
-      "option": "",
-      "eta": "2026-12-03",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "모듈러 다이어리 속지 - 먼슬리 노트",
-      "url": "https://smartstore.naver.com/dossumthing/products/12900820978",
+      "product": "모듈러 다이어리 파츠 - PVC 커버",
+      "url": "https://smartstore.naver.com/dossumthing/products/12809407707",
       "option": "",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "discontinued"
     }
   ]
 }
