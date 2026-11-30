@@ -70,19 +70,46 @@
     });
     return order;
   }
+  /* 옵션을 종이별로: 화이트 묶음 → 내추럴 묶음 → 종이 구분 없는 것. 묶음 안은 디자인 번호 순.
+     entries: [{ opt: '02 먼슬리 가로형 · 내추럴', extra: '배지·메모 html' }] */
+  var PAPER_ORDER = { '화이트': 0, '내추럴': 1 };
+  function paperOf(opt) {
+    var m = /^(.*) · (화이트|내추럴)$/.exec(opt || '');
+    return m ? { d: m[1], p: m[2] } : { d: opt || '', p: '' };
+  }
+  function paperList(entries) {
+    if (!entries.length) return '';
+    var rows = entries.map(function (e, i) { var x = paperOf(e.opt); return { d: x.d, p: x.p, extra: e.extra || '', raw: e.opt, i: i }; });
+    var anyPaper = rows.some(function (r) { return r.p; });
+    if (!anyPaper) return '<ul>' + rows.map(function (r) { return '<li>' + (r.raw ? esc(r.raw) : '전체 옵션') + r.extra + '</li>'; }).join('') + '</ul>';
+    rows.sort(function (a, b) {
+      var pa = a.p in PAPER_ORDER ? PAPER_ORDER[a.p] : 9, pb = b.p in PAPER_ORDER ? PAPER_ORDER[b.p] : 9;
+      return pa - pb || a.d.localeCompare(b.d, 'ko', { numeric: true }) || a.i - b.i;
+    });
+    var html = '', cur = null;
+    rows.forEach(function (r) {
+      if (r.p !== cur) {
+        if (cur !== null) html += '</ul>';
+        html += (r.p ? '<p class="paper">' + esc(r.p) + '</p>' : '<p class="paper">기타</p>') + '<ul>';
+        cur = r.p;
+      }
+      html += '<li>' + (r.p ? esc(r.d) : (r.raw ? esc(r.raw) : '전체 옵션')) + r.extra + '</li>';
+    });
+    return html + '</ul>';
+  }
   function prodHtml(p) {
     var name = esc(p.product);
     var head = p.url ? '<a class="p-name" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
                      : '<span class="p-name">' + name + '</span>';
-    var rows = p.rows.filter(function (r) { return r.option || r.memo || r.status === 'arrived'; }).map(function (r) {
+    var rows = paperList(p.rows.filter(function (r) { return r.option || r.memo || r.status === 'arrived'; }).map(function (r) {
       var badge = '';
       if (r.status === 'arrived') {
         var on = r.arrived_on || r.eta, d = on ? parse(on) : null;
         badge = '<span class="badge">입고 완료' + (d ? ' · ' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) : '') + '</span>';
       }
-      return '<li>' + (r.option ? esc(r.option) : '전체 옵션') + badge + (r.memo ? '<span class="memo">' + esc(r.memo) + '</span>' : '') + '</li>';
-    }).join('');
-    return '<div class="prod">' + head + (rows ? '<ul>' + rows + '</ul>' : '') + '</div>';
+      return { opt: r.option, extra: badge + (r.memo ? '<span class="memo">' + esc(r.memo) + '</span>' : '') };
+    }));
+    return '<div class="prod">' + head + rows + '</div>';
   }
   function launchHtml(it) {
     var d = parse(it.eta), n = Math.round((d - today()) / 86400000), md = pad(d.getMonth() + 1) + '.' + pad(d.getDate());
@@ -90,9 +117,9 @@
     var name = esc(it.product);
     var head = it.url ? '<a class="p-name" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
                       : '<span class="p-name">' + name + '</span>';
-    var opts = (it.options || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
+    var opts = paperList((it.options || []).map(function (o) { return { opt: o }; }));
     return '<div class="prod launch">' + head + '<span class="badge new' + (n <= 0 ? ' out' : '') + '">' + when + '</span>' +
-      (it.memo ? '<span class="memo">' + esc(it.memo) + '</span>' : '') + (opts ? '<ul>' + opts + '</ul>' : '') + '</div>';
+      (it.memo ? '<span class="memo">' + esc(it.memo) + '</span>' : '') + opts + '</div>';
   }
   function renderList() {
     var q = query.trim().toLowerCase();
