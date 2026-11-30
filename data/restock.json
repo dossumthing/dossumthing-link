@@ -106,36 +106,12 @@
       "status": "waiting"
     },
     {
-      "product": "오블리크 메모 패드",
-      "url": "https://smartstore.naver.com/dossumthing/products/10372831005",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
-    },
-    {
       "product": "모듈러 다이어리 속지 - 데일리 플로우 저널",
       "url": "https://smartstore.naver.com/dossumthing/products/12421721469",
       "option": "Blank",
       "eta": null,
       "memo": "",
       "status": "waiting"
-    },
-    {
-      "product": "모듈러 다이어리 속지 - 베이직 노트 페이퍼 불렛저널",
-      "url": "https://smartstore.naver.com/dossumthing/products/12528805743",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
-    },
-    {
-      "product": "모듈러 다이어리 속지 - 먼슬리 플로우 저널",
-      "url": "https://smartstore.naver.com/dossumthing/products/12421822224",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
     },
     {
       "product": "모듈러 다이어리 속지 - 리딩 아카이브",
@@ -148,22 +124,6 @@
     {
       "product": "모듈러 다이어리 파츠 - PVC 커버",
       "url": "https://smartstore.naver.com/dossumthing/products/12809407707",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
-    },
-    {
-      "product": "모듈러 다이어리 속지 - 위클리 플로우 저널",
-      "url": "https://smartstore.naver.com/dossumthing/products/12421799794",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
-    },
-    {
-      "product": "포인트 드롭 스티커 (5mm)",
-      "url": "https://smartstore.naver.com/dossumthing/products/12585543214",
       "option": "",
       "eta": null,
       "memo": "",
@@ -200,30 +160,6 @@
       "eta": null,
       "memo": "",
       "status": "waiting"
-    },
-    {
-      "product": "모듈러 다이어리 속지 - 먼슬리 테이블 (가로형)",
-      "url": "https://smartstore.naver.com/dossumthing/products/12900831603",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
-    },
-    {
-      "product": "[B-grade] Archiving me diary 아카이빙 미 다이어리",
-      "url": "https://smartstore.naver.com/dossumthing/products/12236317870",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
-    },
-    {
-      "product": "아카이빙 미 다이어리 (12개월 만년형)",
-      "url": "https://smartstore.naver.com/dossumthing/products/10201532989",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "discontinued"
     }
   ]
 }
