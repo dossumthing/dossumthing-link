@@ -61,11 +61,13 @@
   }
 
   /* ---------- 목록 ---------- */
+  // 품명에서 괄호 안 글자(호환 다이어리 등)는 뺀다. 숫자가 든 괄호(6pcs 등)는 남긴다
+  function plainName(n) { return String(n || '').replace(/\s*\([^)0-9]*\)/g, '').replace(/\s+/g, ' ').trim(); }
   function groupProducts(list) {
     var order = [], map = {};
     list.forEach(function (it) {
       var k = it.product + '|' + (it.url || '');
-      if (!map[k]) { map[k] = { product: it.product, url: it.url, rows: [] }; order.push(map[k]); }
+      if (!map[k]) { map[k] = { product: plainName(it.product), url: it.url, rows: [] }; order.push(map[k]); }
       map[k].rows.push(it);
     });
     return order;
@@ -114,7 +116,7 @@
   function launchHtml(it) {
     var d = parse(it.eta), n = Math.round((d - today()) / 86400000), md = pad(d.getMonth() + 1) + '.' + pad(d.getDate());
     var when = n > 1 ? md + ' 출시 · ' + n + '일 후' : n === 1 ? md + ' 출시 · 내일' : n === 0 ? '오늘 출시' : '출시 · ' + md;
-    var name = esc(it.product);
+    var name = esc(plainName(it.product));
     var head = it.url ? '<a class="p-name" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
                       : '<span class="p-name">' + name + '</span>';
     // 신규 런칭은 종이를 함께 내므로: 종이는 품명 옆에 한 번, 옵션은 디자인마다 한 줄
