@@ -3,7 +3,7 @@
    { updated, items: [{ product, url, option, eta: "YYYY-MM-DD" | null, memo, status: "waiting" | "renewal" | "discontinued" | "arrived" }] }
    renewal = 단종 예정([Bye]) 상품. 리뉴얼 후 돌아온다는 안내와 함께 따로 묶는다.
    discontinued = 진짜 단종((단종)) 상품·옵션. "아쉽지만 단종이에요"와 함께 회색으로 묶는다.
-   launch = 신규 디자인 런칭(eta = 런칭일, options = 연결한 옵션 이름 목록·없을 수 있음). 달력엔 빈 별, 목록 맨 위 「새 디자인」. 런칭일 뒤 7일까지만 보인다. */
+   launch = 신규 디자인 런칭(eta = 런칭일, options = 연결한 옵션 이름 목록·없을 수 있음). 달력엔 빈 별, 목록 맨 위 「신규 런칭」. 런칭일 뒤 7일까지만 보인다. */
 (function () {
   'use strict';
   var DOW_EN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -49,7 +49,7 @@
       if (ln) cls.push('launch');
       if (key === selected) cls.push('sel');
       if (has) {
-        var what = [rs ? '입고 ' + rs + '개' : '', ln ? '새 디자인 출시 ' + ln + '개' : ''].filter(Boolean).join(', ');
+        var what = [rs ? '입고 ' + rs + '개' : '', ln ? '신규 런칭 ' + ln + '개' : ''].filter(Boolean).join(', ');
         html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '" aria-pressed="' + (key === selected) + '" aria-label="' + (m + 1) + '월 ' + d + '일 ' + what + '">' + d +
           (rs ? '<svg class="st" viewBox="-9 -9 18 18" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') +
           (ln ? '<svg class="lst" viewBox="-10 -10 20 20" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') + '</button>';
@@ -114,7 +114,7 @@
     dates.sort();
 
     launch.sort(function (a, b) { return a.eta < b.eta ? -1 : a.eta > b.eta ? 1 : 0; });
-    var html = launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">새 디자인</span><span class="g-sub">new</span></div>' +
+    var html = launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
       launch.map(launchHtml).join('') + '</div>' : '';
     html += dates.map(function (k) {
       var d = parse(k), left = dayLeft(k);
