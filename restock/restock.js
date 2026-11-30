@@ -117,8 +117,20 @@
     var name = esc(it.product);
     var head = it.url ? '<a class="p-name" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
                       : '<span class="p-name">' + name + '</span>';
-    var opts = paperList((it.options || []).map(function (o) { return { opt: o }; }));
-    return '<div class="prod launch">' + head + '<span class="badge new' + (n <= 0 ? ' out' : '') + '">' + when + '</span>' +
+    // 신규 런칭은 종이를 함께 내므로: 종이는 품명 옆에 한 번, 옵션은 디자인마다 한 줄
+    var papers = [], designs = [], other = [];
+    (it.options || []).forEach(function (o) {
+      var x = paperOf(o);
+      if (!x.p) { other.push(o); return; }
+      if (papers.indexOf(x.p) < 0) papers.push(x.p);
+      if (designs.indexOf(x.d) < 0) designs.push(x.d);
+    });
+    papers.sort(function (a, b) { return (a in PAPER_ORDER ? PAPER_ORDER[a] : 9) - (b in PAPER_ORDER ? PAPER_ORDER[b] : 9); });
+    designs.sort(function (a, b) { return a.localeCompare(b, 'ko', { numeric: true }); });
+    var lis = designs.concat(other).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
+    var opts = lis ? '<ul>' + lis + '</ul>' : '';
+    var paperTag = papers.length ? '<span class="papers">' + papers.map(esc).join(' · ') + '</span>' : '';
+    return '<div class="prod launch">' + head + paperTag + '<span class="badge new' + (n <= 0 ? ' out' : '') + '">' + when + '</span>' +
       (it.memo ? '<span class="memo">' + esc(it.memo) + '</span>' : '') + opts + '</div>';
   }
   function renderList() {
