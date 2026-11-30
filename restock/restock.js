@@ -161,7 +161,17 @@
     if (selected) $('list-label').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('filter-clear').addEventListener('click', function () { selected = null; renderCal(); renderList(); });
-  $('q').addEventListener('input', function (e) { query = e.target.value; renderList(); });
+  /* 검색: 글자마다 목록이 짧아졌다 길어지면 페이지 길이가 바뀌어 화면이 위아래로 튄다.
+     검색을 시작할 때 목록 높이를 잡아 두고(검색어를 지우면 풀림), 다시 그린 뒤에도 검색창이 같은 자리에 있게 맞춘다. */
+  var qBox = $('q'), listBox = $('list');
+  qBox.addEventListener('input', function (e) {
+    var before = qBox.getBoundingClientRect().top;
+    if (e.target.value && !listBox.style.minHeight) listBox.style.minHeight = listBox.offsetHeight + 'px';
+    query = e.target.value; renderList();
+    if (!query) listBox.style.minHeight = '';
+    var moved = qBox.getBoundingClientRect().top - before;
+    if (moved) window.scrollBy(0, moved);
+  });
 
   fetch('../data/restock.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
