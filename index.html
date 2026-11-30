@@ -88,12 +88,23 @@
   .mail svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
   .mail:hover, .mail:focus-visible { color: var(--accent); }
   .mail:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 0; }
+  /* 복사 알림: 메일 아이콘 위 말풍선, 잠깐 떴다 사라짐 */
+  .sns { position: relative; margin-bottom: 18px; }
   .toast {
-    height: 16px; margin: 2px 0 0;
-    font: 400 11px var(--mono); color: var(--muted); letter-spacing: .02em;
-    opacity: 0; transition: opacity .25s;
+    position: absolute; left: 50%; bottom: 100%; z-index: 3;
+    margin: 0; padding: 6px 10px; white-space: nowrap;
+    border: 1px solid var(--ink); border-radius: 2px; background: var(--bg);
+    font: 400 11px var(--mono); color: var(--ink); letter-spacing: .02em;
+    opacity: 0; pointer-events: none;
+    transform: translate(-50%, 2px); transition: opacity .25s, transform .25s;
   }
-  .toast.show { opacity: 1; }
+  .toast::after {
+    content: ""; position: absolute; left: 50%; top: 100%;
+    width: 7px; height: 7px; margin: -4px 0 0 -4px;
+    background: var(--bg); border: solid var(--ink); border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, -6px); }
 
   /* 궤도 무대: 두 궤도 사이 가운데에 링크 */
   .stage { position: relative; margin: 30px 0 0; aspect-ratio: 460 / 600; }
@@ -173,8 +184,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".4"/></svg>
         <span>insta</span>
       </a>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
     </div>
-    <p class="toast" id="toast" role="status" aria-live="polite"></p>
   </header>
 
   <div class="stage">
@@ -206,11 +217,11 @@
     document.body.appendChild(ta); ta.select();
     var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
-    if (ok) say('복사했어요 · ' + addr); else location.href = 'mailto:' + addr;
+    if (ok) say('복사했어요'); else location.href = 'mailto:' + addr;
   }
   btn.addEventListener('click', function () {
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(addr).then(function () { say('복사했어요 · ' + addr); }, fallback);
+      navigator.clipboard.writeText(addr).then(function () { say('복사했어요'); }, fallback);
     } else fallback();
   });
 })();
