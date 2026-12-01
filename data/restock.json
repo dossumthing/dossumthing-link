@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T08:31:08+09:00",
+  "updated": "2026-12-01T10:25:42+09:00",
   "items": [
     {
       "product": "A8 5공 속지 - Olive green",
@@ -52,7 +52,23 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "07 먼슬리 트래커 가로형 · 내추럴",
+      "eta": "2026-12-03",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "07 먼슬리 트래커 가로형 · 화이트",
+      "eta": "2026-12-03",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "09 데일리 가로형 · 내추럴",
       "eta": "2026-12-03",
       "memo": "",
       "status": "waiting"
@@ -74,14 +90,6 @@
       "status": "waiting"
     },
     {
-      "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
-      "url": "https://smartstore.naver.com/dossumthing/products/12510552168",
-      "option": "",
-      "eta": "2026-12-03",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
       "product": "A7 6공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
       "option": "01 먼슬리 · 내추럴",
@@ -98,17 +106,9 @@
       "status": "waiting"
     },
     {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "07 먼슬리 트래커 가로형 · 내추럴",
-      "eta": "2026-12-04",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "09 데일리 가로형 · 내추럴",
+      "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
+      "url": "https://smartstore.naver.com/dossumthing/products/12510552168",
+      "option": "",
       "eta": "2026-12-04",
       "memo": "",
       "status": "waiting"
