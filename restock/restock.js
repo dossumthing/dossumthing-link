@@ -103,15 +103,27 @@
     var name = esc(p.product);
     var head = p.url ? '<a class="p-name" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
                      : '<span class="p-name">' + name + '</span>';
-    var rows = paperList(p.rows.filter(function (r) { return r.option || r.memo || r.status === 'arrived'; }).map(function (r) {
-      var badge = '';
-      if (r.status === 'arrived') {
-        var on = r.arrived_on || r.eta, d = on ? parse(on) : null;
-        badge = '<span class="badge">입고 완료' + (d ? ' · ' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) : '') + '</span>';
-      }
-      return { opt: r.option, extra: badge + (r.memo ? '<span class="memo">' + esc(r.memo) + '</span>' : '') };
+    var rows = paperList(p.rows.filter(function (r) { return r.option || r.memo; }).map(function (r) {
+      return { opt: r.option, extra: r.memo ? '<span class="memo">' + esc(r.memo) + '</span>' : '' };
     }));
     return '<div class="prod">' + head + rows + '</div>';
+  }
+  /* 입고 완료: 날짜는 줄마다 반복하지 않고 날짜별 묶음 머리에 한 번만. 최근 날짜가 위 */
+  function doneHtml(list) {
+    var map = {}, keys = [];
+    list.forEach(function (it) {
+      var k = it.arrived_on || it.eta || '';
+      if (!map[k]) { map[k] = []; keys.push(k); }
+      map[k].push(it);
+    });
+    keys.sort().reverse();
+    return keys.map(function (k) {
+      var d = k ? parse(k) : null;
+      return '<div class="group done landed"><div class="g-head"><span class="g-label">입고 완료</span>' +
+        (d ? '<span class="g-date">' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + '</span><span class="g-dow">' + DOW_EN[d.getDay()] + '</span>'
+           : '<span class="g-sub">landed</span>') +
+        '</div>' + groupProducts(map[k]).map(prodHtml).join('') + '</div>';
+    }).join('');
   }
   function launchHtml(it) {
     var d = parse(it.eta), n = Math.round((d - today()) / 86400000), md = pad(d.getMonth() + 1) + '.' + pad(d.getDate());
@@ -170,7 +182,7 @@
       '<p class="g-note">디자인 리뉴얼 후 새로운 모습으로 돌아올 거예요!</p>' + groupProducts(renewal).map(prodHtml).join('') + '</div>';
     if (gone.length) html += '<div class="group done"><div class="g-head"><span class="g-label">단종</span><span class="g-sub">goodbye</span></div>' +
       '<p class="g-note">아쉽지만 단종이에요.</p>' + groupProducts(gone).map(prodHtml).join('') + '</div>';
-    if (done.length) html += '<div class="group done"><div class="g-head"><span class="g-label">입고 완료</span><span class="g-sub">landed</span></div>' + groupProducts(done).map(prodHtml).join('') + '</div>';
+    if (done.length) html += doneHtml(done);
     if (!html) html = '<p class="empty">' + (q || selected ? '찾는 상품이 없어요.' : '지금은 기다리는 입고가 없어요.') + '</p>';
     $('list').innerHTML = html;
 

@@ -145,7 +145,9 @@
   .prod .paper { margin: 6px 0 0; font: 400 11px var(--num); letter-spacing: .04em; color: var(--muted); }
   .prod .paper + ul { margin-top: 1px; }
   .prod .memo { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
-  .group.done .prod, .group.done .g-label { color: var(--muted); }
+  .group.done .prod, .group.done .g-date, .group.done .g-sub { color: var(--muted); }
+  .group.done .g-label { color: var(--muted); }
+  .group.done.landed .g-label { color: var(--accent); }
   .group.done .prod li::before { background: var(--muted); }
 
   .empty { padding: 28px 0; text-align: center; font-size: 13px; color: var(--muted); }
@@ -221,6 +223,6 @@
     <a class="back" href="../">← dossumthing</a>
   </footer>
 </main>
-<script src="restock.js?v=20261130f"></script>
+<script src="restock.js?v=20261203b"></script>
 </body>
 </html>
