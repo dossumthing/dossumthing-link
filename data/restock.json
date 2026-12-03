@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T14:58:07+09:00",
+  "updated": "2026-12-03T15:11:33+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -53,14 +53,6 @@
       "product": "A7 6공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
       "option": "08 데일리 가로형 · 화이트",
-      "eta": "2026-12-04",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
-      "url": "https://smartstore.naver.com/dossumthing/products/12510552168",
-      "option": "",
       "eta": "2026-12-04",
       "memo": "",
       "status": "waiting"
@@ -132,6 +124,14 @@
     {
       "product": "모듈러 다이어리 속지 - 그리드 로그 페이퍼",
       "url": "https://smartstore.naver.com/dossumthing/products/12936211091",
+      "option": "",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
+      "url": "https://smartstore.naver.com/dossumthing/products/12510552168",
       "option": "",
       "eta": null,
       "memo": "",
