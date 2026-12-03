@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T06:27:33+09:00",
+  "updated": "2026-12-04T07:01:58+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -148,6 +148,14 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "04 위클리 가로형 · 화이트",
+      "eta": "2026-12-10",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "06 그리드 노트 · 화이트",
       "eta": "2026-12-10",
       "memo": "",
@@ -237,15 +245,6 @@
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "03 위클리 · 내추럴",
-      "eta": "2026-12-03",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-03"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "04 위클리 가로형 · 화이트",
       "eta": "2026-12-03",
       "memo": "",
       "status": "arrived",
