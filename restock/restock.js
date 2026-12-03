@@ -177,12 +177,13 @@
         '<span class="g-dow">' + DOW_EN[d.getDay()] + '</span><span class="g-left' + (left.soon ? ' soon' : '') + '">' + left.t + '</span></div>' +
         groupProducts(dated[k]).map(prodHtml).join('') + '</div>';
     }).join('');
-    if (tbd.length) html += '<div class="group"><div class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span></div>' + groupProducts(tbd).map(prodHtml).join('') + '</div>';
     if (renewal.length) html += '<div class="group"><div class="g-head"><span class="g-label">리뉴얼 준비 중</span><span class="g-sub">coming back</span></div>' +
       '<p class="g-note">디자인 리뉴얼 후 새로운 모습으로 돌아올 거예요!</p>' + groupProducts(renewal).map(prodHtml).join('') + '</div>';
+    if (done.length) html += doneHtml(done);
+    // 입고 일정 확인 중 · 단종은 맨 아래
+    if (tbd.length) html += '<div class="group"><div class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span></div>' + groupProducts(tbd).map(prodHtml).join('') + '</div>';
     if (gone.length) html += '<div class="group done"><div class="g-head"><span class="g-label">단종</span><span class="g-sub">goodbye</span></div>' +
       '<p class="g-note">아쉽지만 단종이에요.</p>' + groupProducts(gone).map(prodHtml).join('') + '</div>';
-    if (done.length) html += doneHtml(done);
     if (!html) html = '<p class="empty">' + (q || selected ? '찾는 상품이 없어요.' : '지금은 기다리는 입고가 없어요.') + '</p>';
     $('list').innerHTML = html;
 
