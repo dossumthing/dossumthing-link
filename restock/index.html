@@ -111,15 +111,17 @@
   .filter-note.show { display: flex; }
   .filter-note button { border: 0; background: none; padding: 0 0 0 10px; font: 400 12px var(--num); color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 
-  .group { padding: 18px 0 4px; border-bottom: 1px solid var(--line); }
+  .box { margin: 0 0 12px; padding: 0 18px; background: #F6F6F5; border-radius: 3px; }
+  .box:first-child { margin-top: 14px; }
+  .group { padding: 18px 0 4px; border-bottom: 1px solid #E2E0DE; }
   .group:last-child { border-bottom: 0; }
   .g-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
   .g-date { font: 600 16px var(--num); letter-spacing: .01em; color: var(--accent); }
   .g-dow { font: 400 12px var(--num); color: var(--muted); }
   .g-left { margin-left: auto; font: 400 12px var(--num); color: var(--accent); }
   .g-left.soon { color: var(--accent); }
-  .sec-head { display: flex; align-items: baseline; gap: 8px; padding: 26px 0 0; }
-  .group.new + .sec-head { border-top: 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 8px; padding: 18px 0 0; }
+  .sec-head + .group { padding-top: 12px; }
   .legend { display: flex; justify-content: flex-end; gap: 14px; margin: 10px 0 0; font-size: 11.5px; color: var(--muted); }
   .legend[hidden], .legend [hidden] { display: none; }
   .legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -223,6 +225,6 @@
     <a class="back" href="../">← dossumthing</a>
   </footer>
 </main>
-<script src="restock.js?v=20261203c"></script>
+<script src="restock.js?v=20261204c"></script>
 </body>
 </html>

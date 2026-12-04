@@ -3,7 +3,7 @@
    { updated, items: [{ product, url, option, eta: "YYYY-MM-DD" | null, memo, status: "waiting" | "renewal" | "discontinued" | "arrived" }] }
    renewal = 단종 예정([Bye]) 상품. 리뉴얼 후 돌아온다는 안내와 함께 따로 묶는다.
    discontinued = 진짜 단종((단종)) 상품·옵션. "아쉽지만 단종이에요"와 함께 회색으로 묶는다.
-   launch = 신규 디자인 런칭(eta = 런칭일, options = 연결한 옵션 이름 목록·없을 수 있음). 달력엔 빈 별, 목록 맨 위 「신규 런칭」. 런칭일 뒤 7일까지만 보인다. */
+   launch = 신규 디자인 런칭(eta = 런칭일, options = 연결한 옵션 이름 목록·없을 수 있음). 달력엔 빈 별, 목록 맨 위 「신규 런칭」. opened_on = 허브에서 「오픈 완료」 누른 날 → 「오픈 완료」 표시. 그날(안 눌렀으면 런칭일) 다음 날까지만 보인다. */
 (function () {
   'use strict';
   var DOW_EN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -12,7 +12,7 @@
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8"/><path d="M9.5 8H16v6.5"/></svg>';
 
   var $ = function (id) { return document.getElementById(id); };
-  var LAUNCH_SHOW_DAYS = 7;
+  var LAUNCH_SHOW_DAYS = 1;
   var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -127,7 +127,8 @@
   }
   function launchHtml(it) {
     var d = parse(it.eta), n = Math.round((d - today()) / 86400000), md = pad(d.getMonth() + 1) + '.' + pad(d.getDate());
-    var when = n > 1 ? md + ' 출시 · ' + n + '일 후' : n === 1 ? md + ' 출시 · 내일' : n === 0 ? '오늘 출시' : '출시 · ' + md;
+    var opened = !!it.opened_on;
+    var when = opened ? '오픈 완료' : n > 1 ? md + ' 출시 · ' + n + '일 후' : n === 1 ? md + ' 출시 · 내일' : n === 0 ? '오늘 출시' : md + ' 출시';
     var name = esc(plainName(it.product));
     var head = it.url ? '<a class="p-name" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + name + ARROW + '</a>'
                       : '<span class="p-name">' + name + '</span>';
@@ -144,7 +145,7 @@
     var lis = designs.concat(other).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('');
     var opts = lis ? '<ul>' + lis + '</ul>' : '';
     var paperTag = papers.length ? '<span class="papers">' + papers.map(esc).join(' · ') + '</span>' : '';
-    return '<div class="prod launch">' + head + paperTag + '<span class="badge new' + (n <= 0 ? ' out' : '') + '">' + when + '</span>' +
+    return '<div class="prod launch">' + head + paperTag + '<span class="badge new' + (opened ? ' out' : '') + '">' + when + '</span>' +
       (it.memo ? '<span class="memo">' + esc(it.memo) + '</span>' : '') + opts + '</div>';
   }
   function renderList() {
@@ -167,23 +168,24 @@
     dates.sort();
 
     launch.sort(function (a, b) { return a.eta < b.eta ? -1 : a.eta > b.eta ? 1 : 0; });
-    var html = launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
-      launch.map(launchHtml).join('') + '</div>' : '';
+    // 종류마다 연회색 박스 하나: 신규 / 재입고 / 리뉴얼 / 입고 완료 / 입고 확인 / 단종
+    var box = function (h) { return h ? '<section class="box">' + h + '</section>' : ''; };
+    var html = box(launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
+      launch.map(launchHtml).join('') + '</div>' : '');
     // 재입고(날짜별) 묶음 위에 제목 한 줄: 신규 런칭과 구분
-    if (dates.length) html += '<div class="sec-head"><span class="g-label">재입고 예정</span><span class="g-sub">restock</span></div>';
-    html += dates.map(function (k) {
+    if (dates.length) html += box('<div class="sec-head"><span class="g-label">재입고 예정</span><span class="g-sub">restock</span></div>' + dates.map(function (k) {
       var d = parse(k), left = dayLeft(k);
       return '<div class="group"><div class="g-head"><span class="g-date">' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + '</span>' +
         '<span class="g-dow">' + DOW_EN[d.getDay()] + '</span><span class="g-left' + (left.soon ? ' soon' : '') + '">' + left.t + '</span></div>' +
         groupProducts(dated[k]).map(prodHtml).join('') + '</div>';
-    }).join('');
-    if (renewal.length) html += '<div class="group"><div class="g-head"><span class="g-label">리뉴얼 준비 중</span><span class="g-sub">coming back</span></div>' +
-      '<p class="g-note">디자인 리뉴얼 후 새로운 모습으로 돌아올 거예요!</p>' + groupProducts(renewal).map(prodHtml).join('') + '</div>';
-    if (done.length) html += doneHtml(done);
+    }).join(''));
+    if (renewal.length) html += box('<div class="group"><div class="g-head"><span class="g-label">리뉴얼 준비 중</span><span class="g-sub">coming back</span></div>' +
+      '<p class="g-note">디자인 리뉴얼 후 새로운 모습으로 돌아올 거예요!</p>' + groupProducts(renewal).map(prodHtml).join('') + '</div>');
+    if (done.length) html += box(doneHtml(done));
     // 입고 일정 확인 중 · 단종은 맨 아래
-    if (tbd.length) html += '<div class="group"><div class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span></div>' + groupProducts(tbd).map(prodHtml).join('') + '</div>';
-    if (gone.length) html += '<div class="group done"><div class="g-head"><span class="g-label">단종</span><span class="g-sub">goodbye</span></div>' +
-      '<p class="g-note">아쉽지만 단종이에요.</p>' + groupProducts(gone).map(prodHtml).join('') + '</div>';
+    if (tbd.length) html += box('<div class="group"><div class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span></div>' + groupProducts(tbd).map(prodHtml).join('') + '</div>');
+    if (gone.length) html += box('<div class="group done"><div class="g-head"><span class="g-label">단종</span><span class="g-sub">goodbye</span></div>' +
+      '<p class="g-note">아쉽지만 단종이에요.</p>' + groupProducts(gone).map(prodHtml).join('') + '</div>');
     if (!html) html = '<p class="empty">' + (q || selected ? '찾는 상품이 없어요.' : '지금은 기다리는 입고가 없어요.') + '</p>';
     $('list').innerHTML = html;
 
@@ -200,7 +202,7 @@
   function stillShown(it) {
     if (it.status === 'launch') {
       if (!it.eta) return false;
-      var end = parse(it.eta); end.setDate(end.getDate() + LAUNCH_SHOW_DAYS);
+      var end = parse(it.opened_on || it.eta); end.setDate(end.getDate() + LAUNCH_SHOW_DAYS);
       return today() <= end;
     }
     if (it.status !== 'arrived') return true;
