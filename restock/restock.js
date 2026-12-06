@@ -183,7 +183,12 @@
       '<p class="g-note">디자인 리뉴얼 후 새로운 모습으로 돌아올 거예요!</p>' + groupProducts(renewal).map(prodHtml).join('') + '</div>');
     if (done.length) html += box(doneHtml(done));
     // 입고 일정 확인 중 · 단종은 맨 아래
-    if (tbd.length) html += box('<div class="group"><div class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span></div>' + groupProducts(tbd).map(prodHtml).join('') + '</div>');
+    // 입고 일정 확인 중: 길어서 접어 둔다(검색·날짜 거르기 중엔 펼침)
+    if (tbd.length) {
+      var tg = groupProducts(tbd);
+      html += box('<details class="group fold"' + (q || selected ? ' open' : '') + '><summary class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span>' +
+        '<span class="g-count">' + tg.length + '개</span><span class="g-chev" aria-hidden="true"></span></summary>' + tg.map(prodHtml).join('') + '</details>');
+    }
     if (gone.length) html += box('<div class="group done"><div class="g-head"><span class="g-label">단종</span><span class="g-sub">goodbye</span></div>' +
       '<p class="g-note">아쉽지만 단종이에요.</p>' + groupProducts(gone).map(prodHtml).join('') + '</div>');
     if (!html) html = '<p class="empty">' + (q || selected ? '찾는 상품이 없어요.' : '지금은 기다리는 입고가 없어요.') + '</p>';
