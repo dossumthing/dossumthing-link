@@ -174,8 +174,8 @@
     var html = box(launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
       launch.map(launchHtml).join('') + '</div>' : '');
     // 안내(허브에서 쓰고 켜고 끔): 재입고 예정 바로 위. 검색·날짜 거르기 중엔 숨김
-    if (notice && !q && !selected) html += box('<div class="group notice-box"><div class="g-head"><span class="g-label">안내</span><span class="g-sub">notice</span></div>' +
-      '<p class="n-text">' + esc(notice).replace(/\n/g, '<br>') + '</p></div>');
+    if (notice && !q && !selected) html += '<section class="box n-box"><div class="group notice-box"><div class="g-head"><span class="g-label">안내</span><span class="g-sub">notice</span></div>' +
+      '<p class="n-text">' + esc(notice).replace(/\n/g, '<br>') + '</p></div></section>';
     // 재입고(날짜별) 묶음 위에 제목 한 줄: 신규 런칭과 구분
     if (dates.length) html += box('<div class="sec-head"><span class="g-label">재입고 예정</span><span class="g-sub">restock</span></div>' + dates.map(function (k) {
       var d = parse(k), left = dayLeft(k);
