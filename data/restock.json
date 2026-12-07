@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T14:08:11+09:00",
+  "updated": "2026-12-07T14:52:50+09:00",
   "items": [
     {
       "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -189,6 +189,14 @@
       "product": "A7 6공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
       "option": "08 데일리 가로형 · 내추럴",
+      "eta": "2026-12-14",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "10 데일리 시퀀스 · 내추럴",
       "eta": "2026-12-14",
       "memo": "",
       "status": "waiting"
