@@ -14,6 +14,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var LAUNCH_SHOW_DAYS = 1;
   var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
+  var notice = '';  // ../data/restock_notice.json 의 안내 글(허브에서 켰을 때만). 「재입고 예정」 박스 바로 위에 보인다.
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -172,6 +173,9 @@
     var box = function (h) { return h ? '<section class="box">' + h + '</section>' : ''; };
     var html = box(launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
       launch.map(launchHtml).join('') + '</div>' : '');
+    // 안내(허브에서 쓰고 켜고 끔): 재입고 예정 바로 위. 검색·날짜 거르기 중엔 숨김
+    if (notice && !q && !selected) html += box('<div class="group notice-box"><div class="g-head"><span class="g-label">안내</span><span class="g-sub">notice</span></div>' +
+      '<p class="n-text">' + esc(notice).replace(/\n/g, '<br>') + '</p></div>');
     // 재입고(날짜별) 묶음 위에 제목 한 줄: 신규 런칭과 구분
     if (dates.length) html += box('<div class="sec-head"><span class="g-label">재입고 예정</span><span class="g-sub">restock</span></div>' + dates.map(function (k) {
       var d = parse(k), left = dayLeft(k);
@@ -217,7 +221,9 @@
     return today() <= until;
   }
 
+  var started = false, loadFailed = false;
   function start(data) {
+    started = true;
     items = ((data && data.items) || []).filter(stillShown);
     byDate = {}; launchByDate = {};
     var t = ymd(today()), months = [monthKey(today())], firstUpcoming = null;
@@ -264,11 +270,16 @@
     if (moved) window.scrollBy(0, moved);
   });
 
-  fetch('../data/restock.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+  var ver = Math.floor(Date.now() / 60000);
+  fetch('../data/restock_notice.json?v=' + ver, { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (n) { if (n && n.shown && n.text) { notice = String(n.text); if (started && !loadFailed) renderList(); } })
+    .catch(function () {});
+  fetch('../data/restock.json?v=' + ver, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(start)
     .catch(function () {
-      start({ items: [] });
+      start({ items: [] }); loadFailed = true;
       $('list').innerHTML = '<p class="empty">입고 일정을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
     });
 })();
