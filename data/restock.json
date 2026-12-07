@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T17:17:47+09:00",
+  "updated": "2026-12-07T17:43:18+09:00",
   "items": [
     {
       "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -119,7 +119,8 @@
       "option": "02 먼슬리 가로형 · 화이트",
       "eta": "2026-12-11",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-07"
     },
     {
       "product": "A7 6공 속지 - Olive green",
@@ -143,7 +144,8 @@
       "option": "08 데일리 가로형 · 화이트",
       "eta": "2026-12-11",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-07"
     },
     {
       "product": "A7 6공 속지 - Olive green",
@@ -159,7 +161,8 @@
       "option": "12 먼슬리 가로형 Ⅱ · 화이트",
       "eta": "2026-12-11",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-07"
     },
     {
       "product": "A7 6공 속지 - Olive green",
@@ -167,7 +170,8 @@
       "option": "13 위클리 가로형 Ⅱ · 화이트",
       "eta": "2026-12-11",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-07"
     },
     {
       "product": "A7 6공 속지 - Olive green",
@@ -175,7 +179,8 @@
       "option": "15 북 저널 · 화이트",
       "eta": "2026-12-11",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-07"
     },
     {
       "product": "A7 6공 속지 - Olive green",
