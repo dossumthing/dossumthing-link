@@ -15,7 +15,7 @@
   var LAUNCH_SHOW_DAYS = 1;
   var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
   var TBD_SHOW = 5, tbdOpen = false;  // 「입고 일정 확인 중」은 위 5줄만, 「더보기」로 전부
-  var TBD_NOTE = '입고 일정이 확정되기 전이에요.<br>날짜가 정해지면 곧 업데이트 하겠습니다 :-)';  // html (줄바꿈 <br>)
+  var TBD_NOTE = '제작 순서를 정리하는 중이에요.<br>날짜가 정해지면 곧 업데이트 하겠습니다 :-)';  // html (줄바꿈 <br>)
   var notice = '';  // ../data/restock_notice.json 의 안내 글(허브에서 켰을 때만). 목록 맨 위(신규 런칭보다 위)에 보인다.
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
