@@ -3,7 +3,7 @@
    { updated, items: [{ product, url, option, eta: "YYYY-MM-DD" | null, memo, status: "waiting" | "renewal" | "discontinued" | "arrived" }] }
    renewal = 단종 예정([Bye]) 상품. 리뉴얼 후 돌아온다는 안내와 함께 따로 묶는다.
    discontinued = 진짜 단종((단종)) 상품·옵션. "아쉽지만 단종이에요"와 함께 회색으로 묶는다.
-   launch = 신규 디자인 런칭(eta = 런칭일, options = 연결한 옵션 이름 목록·없을 수 있음). 달력엔 빈 별, 목록 맨 위 「신규 런칭」. opened_on = 허브에서 「오픈 완료」 누른 날 → 「오픈 완료」 표시. 그날(안 눌렀으면 런칭일) 다음 날까지만 보인다. */
+   launch = 신규 디자인 런칭(eta = 런칭일, options = 연결한 옵션 이름 목록·없을 수 있음). 달력엔 빈 별, 목록 위쪽(안내 다음) 「신규 런칭」. opened_on = 허브에서 「오픈 완료」 누른 날 → 「오픈 완료」 표시. 그날(안 눌렀으면 런칭일) 다음 날까지만 보인다. */
 (function () {
   'use strict';
   var DOW_EN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -14,7 +14,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var LAUNCH_SHOW_DAYS = 1;
   var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
-  var notice = '';  // ../data/restock_notice.json 의 안내 글(허브에서 켰을 때만). 「재입고 예정」 박스 바로 위에 보인다.
+  var notice = '';  // ../data/restock_notice.json 의 안내 글(허브에서 켰을 때만). 목록 맨 위(신규 런칭보다 위)에 보인다.
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -171,11 +171,12 @@
     launch.sort(function (a, b) { return a.eta < b.eta ? -1 : a.eta > b.eta ? 1 : 0; });
     // 종류마다 연회색 박스 하나: 신규 / 재입고 / 리뉴얼 / 입고 완료 / 입고 확인 / 단종
     var box = function (h) { return h ? '<section class="box">' + h + '</section>' : ''; };
-    var html = box(launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
-      launch.map(launchHtml).join('') + '</div>' : '');
-    // 안내(허브에서 쓰고 켜고 끔): 재입고 예정 바로 위. 검색·날짜 거르기 중엔 숨김
+    var html = '';
+    // 안내(허브에서 쓰고 켜고 끔): 목록 맨 위(신규 런칭보다 위). 검색·날짜 거르기 중엔 숨김
     if (notice && !q && !selected) html += '<section class="box n-box"><div class="group notice-box"><div class="g-head"><span class="g-label">안내</span><span class="g-sub">notice</span></div>' +
       '<p class="n-text">' + esc(notice).replace(/\n/g, '<br>') + '</p></div></section>';
+    html += box(launch.length ? '<div class="group new"><div class="g-head"><span class="g-label">신규 런칭</span><span class="g-sub">new</span></div>' +
+      launch.map(launchHtml).join('') + '</div>' : '');
     // 재입고(날짜별) 묶음 위에 제목 한 줄: 신규 런칭과 구분
     if (dates.length) html += box('<div class="sec-head"><span class="g-label">재입고 예정</span><span class="g-sub">restock</span></div>' + dates.map(function (k) {
       var d = parse(k), left = dayLeft(k);
