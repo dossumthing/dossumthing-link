@@ -14,6 +14,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var LAUNCH_SHOW_DAYS = 1;
   var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
+  var TBD_SHOW = 5, tbdOpen = false;  // 「입고 일정 확인 중」은 위 5줄만, 「더보기」로 전부
+  var TBD_NOTE = '입고 일정이 확정되기 전이에요. 날짜가 정해지면 곧 업데이트될 예정이에요.';
   var notice = '';  // ../data/restock_notice.json 의 안내 글(허브에서 켰을 때만). 목록 맨 위(신규 런칭보다 위)에 보인다.
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -79,6 +81,13 @@
   function paperOf(opt) {
     var m = /^(.*) · (화이트|내추럴)$/.exec(opt || '');
     return m ? { d: m[1], p: m[2] } : { d: opt || '', p: '' };
+  }
+  // 보이는 순서(종이 → 디자인 번호)대로 줄 정렬 — 「확인 중」 위 몇 줄만 자를 때 씀
+  function sortRows(list) {
+    return list.map(function (r, i) { var x = paperOf(r.option); return { r: r, d: x.d, p: x.p, i: i }; }).sort(function (a, b) {
+      var pa = a.p in PAPER_ORDER ? PAPER_ORDER[a.p] : 9, pb = b.p in PAPER_ORDER ? PAPER_ORDER[b.p] : 9;
+      return pa - pb || a.d.localeCompare(b.d, 'ko', { numeric: true }) || a.i - b.i;
+    }).map(function (x) { return x.r; });
   }
   function paperList(entries) {
     if (!entries.length) return '';
@@ -188,11 +197,26 @@
       '<p class="g-note">디자인 리뉴얼 후 새로운 모습으로 돌아올 거예요!</p>' + groupProducts(renewal).map(prodHtml).join('') + '</div>');
     if (done.length) html += box(doneHtml(done));
     // 입고 일정 확인 중 · 단종은 맨 아래
-    // 입고 일정 확인 중: 길어서 접어 둔다(검색·날짜 거르기 중엔 펼침)
+    // 입고 일정 확인 중: 위 TBD_SHOW줄만 보이고 「더보기」(검색·날짜 거르기 중엔 전부)
     if (tbd.length) {
-      var tg = groupProducts(tbd);
-      html += box('<details class="group fold"' + (q || selected ? ' open' : '') + '><summary class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span>' +
-        '<span class="g-count">' + tg.length + '개</span><span class="g-chev" aria-hidden="true"></span></summary>' + tg.map(prodHtml).join('') + '</details>');
+      // 한 줄 = 옵션 한 줄(옵션이 없는 상품은 이름 한 줄)
+      var tg = groupProducts(tbd).map(function (p) {
+        return { product: p.product, url: p.url, rows: sortRows(p.rows.filter(function (r) { return r.option || r.memo; })) };
+      });
+      var lines = function (p) { return p.rows.length || 1; };
+      var total = tg.reduce(function (n, p) { return n + lines(p); }, 0);
+      var all = tbdOpen || q || selected || total <= TBD_SHOW, shown = tg;
+      if (!all) {
+        var left = TBD_SHOW;
+        shown = [];
+        tg.forEach(function (p) { if (left > 0) { shown.push({ product: p.product, url: p.url, rows: p.rows.slice(0, left) }); left -= lines(p); } });
+      }
+      html += box('<div class="group tbd"><div class="g-head"><span class="g-label">입고 일정 확인 중</span><span class="g-sub">soon</span>' +
+        '<span class="g-count">' + total + '개</span></div><p class="g-note">' + TBD_NOTE + '</p>' + shown.map(prodHtml).join('') +
+        (total > TBD_SHOW && !q && !selected
+          ? (all ? '' : '<div class="more-dots" aria-hidden="true">⋮</div>') +
+            '<button type="button" class="more-btn" data-tbd-more>' + (all ? '접기' : '더보기 · ' + (total - TBD_SHOW) + '개 더') + '</button>'
+          : '') + '</div>');
     }
     if (gone.length) html += box('<div class="group done"><div class="g-head"><span class="g-label">단종</span><span class="g-sub">goodbye</span></div>' +
       '<p class="g-note">아쉽지만 단종이에요.</p>' + groupProducts(gone).map(prodHtml).join('') + '</div>');
@@ -257,6 +281,12 @@
     selected = selected === b.dataset.date ? null : b.dataset.date;
     renderCal(); renderList();
     if (selected) $('list-label').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('list').addEventListener('click', function (e) {
+    var m = e.target.closest && e.target.closest('[data-tbd-more]');
+    if (!m) return;
+    tbdOpen = !tbdOpen; renderList();
+    if (!tbdOpen) { var g = document.querySelector('.group.tbd'); if (g) g.scrollIntoView({ block: 'nearest' }); }
   });
   $('filter-clear').addEventListener('click', function () { selected = null; renderCal(); renderList(); });
   /* 검색: 글자마다 목록이 짧아졌다 길어지면 페이지 길이가 바뀌어 화면이 위아래로 튄다.
