@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T16:44:01+09:00",
+  "updated": "2026-12-10T21:52:05+09:00",
   "items": [
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -172,6 +172,14 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "05 위클리 노트 가로형 · 내추럴",
+      "eta": "2026-12-16",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "05 위클리 노트 가로형 · 화이트",
       "eta": "2026-12-16",
       "memo": "",
@@ -198,6 +206,46 @@
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "09 데일리 가로형 · 화이트",
       "eta": "2026-12-16",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
+      "option": "01 먼슬리",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
+      "option": "02 위클리",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
+      "option": "03 하프 데일리",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
+      "option": "04 그리드 노트",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
+      "option": "06 데일리 가로형",
+      "eta": null,
       "memo": "",
       "status": "waiting"
     },
@@ -456,42 +504,6 @@
       "eta": null,
       "memo": "",
       "status": "discontinued"
-    },
-    {
-      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
-      "option": "01 먼슬리",
-      "eta": "2026-12-10",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-10"
-    },
-    {
-      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
-      "option": "02 위클리",
-      "eta": "2026-12-10",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-10"
-    },
-    {
-      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
-      "option": "03 하프 데일리",
-      "eta": "2026-12-10",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-10"
-    },
-    {
-      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
-      "option": "04 그리드 노트",
-      "eta": "2026-12-10",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-10"
     },
     {
       "product": "A6 퍼스널 6공 속지 - Olive green",
