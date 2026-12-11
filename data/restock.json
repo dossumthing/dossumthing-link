@@ -1,86 +1,6 @@
 {
-  "updated": "2026-12-11T13:09:33+09:00",
+  "updated": "2026-12-11T16:59:33+09:00",
   "items": [
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "01 먼슬리 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "02 먼슬리 가로형 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "05그리드 노트 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "06 먼슬리 트래커 가로형 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "07 하프 데일리 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "08 데일리 가로형 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "09 작은 글씨 데일리 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "12 먼슬리 가로형 Ⅱ · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "13 위클리 가로형 Ⅱ · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
-      "option": "14 데일리 투두리스트 · 내추럴",
-      "eta": "2026-12-11",
-      "memo": "",
-      "status": "waiting"
-    },
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
       "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
@@ -624,6 +544,96 @@
       "eta": null,
       "memo": "",
       "status": "discontinued"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "01 먼슬리 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "02 먼슬리 가로형 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "05그리드 노트 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "06 먼슬리 트래커 가로형 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "07 하프 데일리 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "08 데일리 가로형 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "09 작은 글씨 데일리 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "12 먼슬리 가로형 Ⅱ · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "13 위클리 가로형 Ⅱ · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "14 데일리 투두리스트 · 내추럴",
+      "eta": "2026-12-11",
+      "memo": "",
+      "status": "arrived",
+      "arrived_on": "2026-12-11"
     }
   ]
 }
