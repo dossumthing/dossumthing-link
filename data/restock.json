@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T23:15:37+09:00",
+  "updated": "2026-12-11T10:10:12+09:00",
   "items": [
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -501,6 +501,62 @@
       "product": "A7 6공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
       "option": "15 북 저널 · 화이트",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 그리드 로그 페이퍼",
+      "url": "https://smartstore.naver.com/dossumthing/products/12936211091",
+      "option": "",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
+      "url": "https://smartstore.naver.com/dossumthing/products/12510552168",
+      "option": "",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 데일리 포커스 플래너",
+      "url": "https://smartstore.naver.com/dossumthing/products/12874969105",
+      "option": "",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 데일리 플로우 저널",
+      "url": "https://smartstore.naver.com/dossumthing/products/12421721469",
+      "option": "Blank",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 리딩 아카이브",
+      "url": "https://smartstore.naver.com/dossumthing/products/12421840390",
+      "option": "Book index",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 먼슬리 노트",
+      "url": "https://smartstore.naver.com/dossumthing/products/12900820978",
+      "option": "",
+      "eta": null,
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "모듈러 다이어리 속지 - 먼슬리 와이드",
+      "url": "https://smartstore.naver.com/dossumthing/products/12874982066",
+      "option": "",
       "eta": null,
       "memo": "",
       "status": "waiting"
