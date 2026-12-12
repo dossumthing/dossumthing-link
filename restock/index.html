@@ -88,6 +88,13 @@
     font: 400 14px var(--num); color: var(--ink); -webkit-tap-highlight-color: transparent;
   }
   .day.out { visibility: hidden; }
+  .day.off { background: rgba(35, 24, 21, .055); }
+  .day .off-t { position: absolute; left: 0; right: 0; bottom: 3px; font: normal 400 9px/1 var(--ko); color: var(--muted); letter-spacing: -.02em; }
+  .day.today.off::after { bottom: 14px; }
+  .closed-note { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 0; font: 400 12.5px var(--num); color: var(--ink); }
+  .closed-note[hidden] { display: none; }
+  .closed-note .dw { font-size: 11px; color: var(--muted); }
+  .closed-note .c-mark { display: inline-block; margin-right: 8px; padding: 0 5px; border-radius: 2px; background: rgba(35, 24, 21, .07); font: 400 10.5px/1.7 var(--ko); color: var(--muted); vertical-align: 1px; }
   .day.past { color: var(--line); }
   .day.sun { color: var(--muted); }
   .day.today::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--ink); }
@@ -210,6 +217,7 @@
       </div>
     </div>
     <div class="cal-grid" id="cal" role="grid"></div>
+    <p class="closed-note" id="closed-note" hidden></p>
     <p class="legend" id="legend" hidden>
       <span><svg viewBox="-9 -9 18 18" aria-hidden="true"><path class="f" d="M0-9 1.6-3.9 6.4-6.4 3.9-1.6 9 0 3.9 1.6 6.4 6.4 1.6 3.9 0 9-1.6 3.9-6.4 6.4-3.9 1.6-9 0-3.9-1.6-6.4-6.4-1.6-3.9z"/></svg>재입고 예정</span>
       <span id="legend-launch"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path class="o" d="M0-9 1.6-3.9 6.4-6.4 3.9-1.6 9 0 3.9 1.6 6.4 6.4 1.6 3.9 0 9-1.6 3.9-6.4 6.4-3.9 1.6-9 0-3.9-1.6-6.4-6.4-1.6-3.9z"/></svg>신규 런칭</span>
@@ -232,6 +240,6 @@
     <a class="back" href="../">← dossumthing</a>
   </footer>
 </main>
-<script src="restock.js?v=20261209d"></script>
+<script src="restock.js?v=20261212a"></script>
 </body>
 </html>

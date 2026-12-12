@@ -16,6 +16,7 @@
   var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
   var TBD_SHOW = 5, tbdOpen = false;  // 「입고 일정 확인 중」은 위 5줄만, 「더보기」로 전부
   var TBD_NOTE = '제작 순서를 정리하는 중이에요.<br>날짜가 정해지면 곧 업데이트 하겠습니다 :-)';  // html (줄바꿈 <br>)
+  var closed = [];  // ../data/restock_closed.json 의 배송 휴무 [{from, to, label}]. 달력 칸에 「휴무」, 달력 아래 한 줄.
   var notice = '';  // ../data/restock_notice.json 의 안내 글(허브에서 켰을 때만). 목록 맨 위(신규 런칭보다 위)에 보인다.
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -32,6 +33,20 @@
     return { t: n + '일 후', soon: n <= 2 };
   }
 
+  function closedOn(key) {
+    for (var i = 0; i < closed.length; i++) if (key >= closed[i].from && key <= closed[i].to) return closed[i];
+    return null;
+  }
+  function renderClosed() {
+    var t = ymd(today());
+    var list = closed.filter(function (c) { return c.to >= t; });
+    var md = function (s) { var d = parse(s); return pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' <span class="dw">' + DOW_EN[d.getDay()] + '</span>'; };
+    $('closed-note').innerHTML = list.map(function (c) {
+      return '<span class="c-line"><span class="c-mark">휴무</span>' + md(c.from) + (c.to !== c.from ? ' – ' + md(c.to) : '') + ' &nbsp;' + esc(c.label || '배송 휴무') + '</span>';
+    }).join('');
+    $('closed-note').hidden = !list.length;
+  }
+
   /* ---------- 달력 ---------- */
   function renderCal() {
     var y = view.getFullYear(), m = view.getMonth();
@@ -44,20 +59,22 @@
     for (var i = 0; i < first.getDay(); i++) html += '<span class="day out"></span>';
     for (var d = 1; d <= last; d++) {
       var key = y + '-' + pad(m + 1) + '-' + pad(d), cls = ['day'], rs = byDate[key], ln = launchByDate[key], has = rs || ln;
-      var date = new Date(y, m, d);
+      var date = new Date(y, m, d), off = closedOn(key);
       if (date.getDay() === 0) cls.push('sun');
+      if (off) cls.push('off');
       if (key < t) cls.push('past');
       if (key === t) cls.push('today');
       if (has) cls.push('has');
       if (ln) cls.push('launch');
       if (key === selected) cls.push('sel');
       if (has) {
-        var what = [rs ? '입고 ' + rs + '개' : '', ln ? '신규 런칭 ' + ln + '개' : ''].filter(Boolean).join(', ');
+        var what = [rs ? '입고 ' + rs + '개' : '', ln ? '신규 런칭 ' + ln + '개' : '', off ? (off.label || '배송 휴무') : ''].filter(Boolean).join(', ');
         html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '" aria-pressed="' + (key === selected) + '" aria-label="' + (m + 1) + '월 ' + d + '일 ' + what + '">' + d +
           (rs ? '<svg class="st" viewBox="-9 -9 18 18" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') +
-          (ln ? '<svg class="lst" viewBox="-10 -10 20 20" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') + '</button>';
+          (ln ? '<svg class="lst" viewBox="-10 -10 20 20" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') + (off ? '<em class="off-t" aria-hidden="true">휴무</em>' : '') + '</button>';
       } else {
-        html += '<span class="' + cls.join(' ') + '">' + d + '</span>';
+        html += '<span class="' + cls.join(' ') + '"' + (off ? ' aria-label="' + (m + 1) + '월 ' + d + '일 ' + esc(off.label || '배송 휴무') + '"' : '') + '>' + d +
+          (off ? '<em class="off-t" aria-hidden="true">휴무</em>' : '') + '</span>';
       }
     }
     $('cal').innerHTML = html;
@@ -302,6 +319,14 @@
   });
 
   var ver = Math.floor(Date.now() / 60000);
+  fetch('../data/restock_closed.json?v=' + ver, { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (c) {
+      closed = ((c && c.closed) || []).filter(function (x) { return x && x.from && x.to; });
+      renderClosed();
+      if (started) renderCal();
+    })
+    .catch(function () {});
   fetch('../data/restock_notice.json?v=' + ver, { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (n) { if (n && n.shown && n.text) { notice = String(n.text); if (started && !loadFailed) renderList(); } })
