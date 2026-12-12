@@ -89,7 +89,8 @@
   }
   .day.out { visibility: hidden; }
   .day.off, .day.off.sun { color: var(--accent); }
-  .day.off.past { color: var(--line); }
+  .day.hol, .day.hol.sun { color: var(--accent); }
+  .day.off.past, .day.hol.past { color: var(--line); }
   .day .off-t.one { width: 100%; }
   .day.off::before { content: ""; position: absolute; left: -1px; right: -1px; top: 10px; height: 20px; background: #DCDAD9; z-index: -1; }
   .day.off { z-index: 0; }
@@ -242,6 +243,6 @@
     <a class="back" href="../">← dossumthing</a>
   </footer>
 </main>
-<script src="restock.js?v=20261212c"></script>
+<script src="restock.js?v=20261212d"></script>
 </body>
 </html>
