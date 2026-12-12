@@ -16,6 +16,7 @@
   var items = [], byDate = {}, launchByDate = {}, view = null, minMonth = null, maxMonth = null, selected = null, query = '';
   var TBD_SHOW = 5, tbdOpen = false;  // 「입고 일정 확인 중」은 위 5줄만, 「더보기」로 전부
   var TBD_NOTE = '제작 순서를 정리하는 중이에요.<br>날짜가 정해지면 곧 업데이트 하겠습니다 :-)';  // html (줄바꿈 <br>)
+  var dayNotes = {};  // restock_closed.json 의 notes [{date, label}] — 그날 숫자 아래 한 줄(예: 순차 배송)
   var closed = [];  // ../data/restock_closed.json 의 배송 휴무 [{from, to, label}]. 달력에 회색 막대 + 그 아래 「배송 휴무」, 날짜 숫자는 다홍.
   var notice = '';  // ../data/restock_notice.json 의 안내 글(허브에서 켰을 때만). 목록 맨 위(신규 런칭보다 위)에 보인다.
 
@@ -50,7 +51,8 @@
     for (var i = 0; i < first.getDay(); i++) html += '<span class="day out"></span>';
     for (var d = 1; d <= last; d++) {
       var key = y + '-' + pad(m + 1) + '-' + pad(d), cls = ['day'], rs = byDate[key], ln = launchByDate[key], has = rs || ln;
-      var date = new Date(y, m, d), off = closedOn(key);
+      var date = new Date(y, m, d), off = closedOn(key), note = !off && dayNotes[key];
+      if (note) cls.push('note');
       if (date.getDay() === 0) cls.push('sun');
       if (off) {
         cls.push('off');
@@ -71,13 +73,13 @@
       if (ln) cls.push('launch');
       if (key === selected) cls.push('sel');
       if (has) {
-        var what = [rs ? '입고 ' + rs + '개' : '', ln ? '신규 런칭 ' + ln + '개' : '', off ? (off.label || '배송 휴무') : ''].filter(Boolean).join(', ');
+        var what = [rs ? '입고 ' + rs + '개' : '', ln ? '신규 런칭 ' + ln + '개' : '', off ? (off.label || '배송 휴무') : '', note || ''].filter(Boolean).join(', ');
         html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '" aria-pressed="' + (key === selected) + '" aria-label="' + (m + 1) + '월 ' + d + '일 ' + what + '">' + d +
           (rs ? '<svg class="st" viewBox="-9 -9 18 18" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') +
-          (ln ? '<svg class="lst" viewBox="-10 -10 20 20" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') + (off ? bar : '') + '</button>';
+          (ln ? '<svg class="lst" viewBox="-10 -10 20 20" aria-hidden="true"><path d="' + STAR + '"/></svg>' : '') + (off ? bar : '') + (note ? '<em class="off-t one" aria-hidden="true">' + esc(note) + '</em>' : '') + '</button>';
       } else {
-        html += '<span class="' + cls.join(' ') + '"' + (off ? ' aria-label="' + (m + 1) + '월 ' + d + '일 ' + esc(off.label || '배송 휴무') + '"' : '') + '>' + d +
-          (off ? bar : '') + '</span>';
+        html += '<span class="' + cls.join(' ') + '"' + (off || note ? ' aria-label="' + (m + 1) + '월 ' + d + '일 ' + esc(off ? off.label || '배송 휴무' : note) + '"' : '') + '>' + d +
+          (off ? bar : '') + (note ? '<em class="off-t one" aria-hidden="true">' + esc(note) + '</em>' : '') + '</span>';
       }
     }
     $('cal').innerHTML = html;
@@ -326,6 +328,8 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (c) {
       closed = ((c && c.closed) || []).filter(function (x) { return x && x.from && x.to; });
+      dayNotes = {};
+      ((c && c.notes) || []).forEach(function (x) { if (x && x.date && x.label) dayNotes[x.date] = String(x.label); });
       if (started) renderCal();
     })
     .catch(function () {});
