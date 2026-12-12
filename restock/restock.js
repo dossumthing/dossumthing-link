@@ -293,9 +293,7 @@
       var u = new Date(data.updated);
       if (!isNaN(u)) $('updated').textContent = 'updated ' + pad(u.getMonth() + 1) + '.' + pad(u.getDate()) + ' ' + pad(u.getHours()) + ':' + pad(u.getMinutes());
     }
-    var hasLaunch = Object.keys(launchByDate).length > 0;
-    $('legend-launch').hidden = !hasLaunch;
-    $('legend').hidden = !hasLaunch;  // 런칭이 없으면 별 하나뿐이라 범례가 필요 없다
+    $('legend').hidden = false;  // 범례(꽉 찬 별 재입고 · 빈 별 신규 런칭)는 런칭이 없어도 늘 보인다(사용자 요청)
     renderCal(); renderList();
   }
 
