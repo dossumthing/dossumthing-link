@@ -101,7 +101,7 @@
   .day .off-t { position: absolute; left: 0; bottom: 0; font: normal 500 10.5px/1 var(--ko); color: var(--ink); letter-spacing: -.02em; white-space: nowrap; text-align: center; pointer-events: none; }
   .day.past { color: var(--line); }
   .day.sun { color: var(--muted); }
-  .day.today::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 1px solid var(--ink); border-radius: 50%; box-sizing: border-box; pointer-events: none; }  /* 오늘: 달력 선(1px)과 같은 두께 동그라미 */
+  .day.today::after { content: ""; position: absolute; left: 50%; bottom: 9px; width: 10px; height: 1px; margin-left: -5px; background: var(--ink); pointer-events: none; }  /* 오늘: 숫자 밑 1px 줄(달력 선 두께) */
   .day.has { cursor: pointer; font-weight: 600; }
   .day.has .st { position: absolute; top: 5px; right: calc(50% - 15px); width: 9px; height: 9px; fill: var(--accent); }
   .day.launch .lst { position: absolute; top: 4px; left: calc(50% - 16px); width: 10px; height: 10px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
