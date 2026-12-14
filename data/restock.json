@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T21:13:34+09:00",
+  "updated": "2026-12-14T21:58:15+09:00",
   "items": [
     {
       "product": "A8 5공 속지 - Olive green",
@@ -431,7 +431,8 @@
       "option": "06 먼슬리 트래커 가로형 · 내추럴",
       "eta": "2026-12-29",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-14"
     },
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
