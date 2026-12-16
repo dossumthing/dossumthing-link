@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-16T21:45:31+09:00",
+  "updated": "2026-12-16T22:10:15+09:00",
   "items": [
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "02 먼슬리 가로형 · 내추럴",
+      "eta": "2026-12-17",
+      "memo": "",
+      "status": "waiting"
+    },
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
@@ -13,6 +21,14 @@
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "07 먼슬리 트래커 가로형 · 내추럴",
+      "eta": "2026-12-17",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "09 데일리 가로형 · 화이트",
       "eta": "2026-12-17",
       "memo": "",
       "status": "waiting"
@@ -615,15 +631,6 @@
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "08 데일리 라인 · 화이트",
-      "eta": "2026-12-16",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-16"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "09 데일리 가로형 · 화이트",
       "eta": "2026-12-16",
       "memo": "",
       "status": "arrived",
