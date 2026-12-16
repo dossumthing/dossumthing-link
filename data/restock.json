@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T17:10:53+09:00",
+  "updated": "2026-12-16T17:43:36+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -442,6 +442,30 @@
       "status": "waiting"
     },
     {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "02 먼슬리 가로형 · 내추럴",
+      "eta": "2026-12-30",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "02 먼슬리 가로형 · 화이트",
+      "eta": "2026-12-30",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "07 먼슬리 트래커 가로형 · 내추럴",
+      "eta": "2026-12-30",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
       "product": "모듈러 다이어리 속지 - 그리드 로그 페이퍼",
       "url": "https://smartstore.naver.com/dossumthing/products/12936211091",
       "option": "",
@@ -534,24 +558,6 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "02 먼슬리 가로형 · 내추럴",
-      "eta": "2026-12-16",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-16"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "02 먼슬리 가로형 · 화이트",
-      "eta": "2026-12-16",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-16"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "03 위클리 · 내추럴",
       "eta": "2026-12-16",
       "memo": "",
@@ -607,15 +613,6 @@
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "06 그리드 노트 · 화이트",
-      "eta": "2026-12-16",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-16"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "07 먼슬리 트래커 가로형 · 내추럴",
       "eta": "2026-12-16",
       "memo": "",
       "status": "arrived",
