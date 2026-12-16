@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T15:10:11+09:00",
+  "updated": "2026-12-16T17:10:53+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -674,6 +674,14 @@
       "memo": "",
       "status": "arrived",
       "arrived_on": "2026-12-16"
+    },
+    {
+      "product": "핸디 타공기 (4mm)",
+      "url": "",
+      "option": "",
+      "eta": "2026-12-31",
+      "memo": "",
+      "status": "launch"
     }
   ]
 }
