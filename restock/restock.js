@@ -54,6 +54,7 @@
       var key = y + '-' + pad(m + 1) + '-' + pad(d), cls = ['day'], rs = byDate[key], ln = launchByDate[key], has = rs || ln;
       var date = new Date(y, m, d), off = closedOn(key), note = !off && dayNotes[key];
       if (note) cls.push('note');
+      if (closed.some(function (c) { return c.cutoff_date === key || c.resume_date === key; })) cls.push('ship');  // 배송 마감일·순차 배송일: 숫자 다홍
       var hol = holidays[key];
       if (hol) cls.push('hol');
       if (date.getDay() === 0) cls.push('sun');
