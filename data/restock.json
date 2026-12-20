@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T09:10:49+09:00",
+  "updated": "2026-12-20T09:23:39+09:00",
   "items": [
     {
       "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -378,14 +378,6 @@
       "status": "waiting"
     },
     {
-      "product": "인덱스 메탈 클립 (6pcs)",
-      "url": "https://smartstore.naver.com/dossumthing/products/12839349757",
-      "option": "",
-      "eta": null,
-      "memo": "",
-      "status": "renewal"
-    },
-    {
       "product": "모듈러 다이어리 파츠 - PVC 커버",
       "url": "https://smartstore.naver.com/dossumthing/products/12809407707",
       "option": "",
@@ -395,6 +387,14 @@
     },
     {
       "product": "핸디 타공기 (4mm)",
+      "url": "",
+      "option": "",
+      "eta": "2026-12-31",
+      "memo": "",
+      "status": "launch"
+    },
+    {
+      "product": "인덱스 메탈 클립",
       "url": "",
       "option": "",
       "eta": "2026-12-31",
