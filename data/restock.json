@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T19:22:05+09:00",
+  "updated": "2026-12-21T21:57:47+09:00",
   "items": [
     {
       "product": "A8 5공 속지 - Olive green",
@@ -285,6 +285,14 @@
       "product": "A7 6공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
       "option": "12 먼슬리 가로형 Ⅱ · 화이트",
+      "eta": "2026-12-31",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "13 위클리 가로형 Ⅱ · 내추럴",
       "eta": "2026-12-31",
       "memo": "",
       "status": "waiting"
