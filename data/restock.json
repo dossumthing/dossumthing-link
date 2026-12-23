@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T11:56:14+09:00",
+  "updated": "2026-12-23T14:13:19+09:00",
   "items": [
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -178,15 +178,6 @@
       "status": "waiting"
     },
     {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "07 먼슬리 트래커 가로형 · 화이트",
-      "eta": "2027-01-05",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-23"
-    },
-    {
       "product": "모듈러 다이어리 속지 - 그리드 로그 페이퍼",
       "url": "https://smartstore.naver.com/dossumthing/products/12936211091",
       "option": "",
@@ -249,60 +240,6 @@
       "eta": null,
       "memo": "",
       "status": "discontinued"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "02 먼슬리 가로형 · 내추럴",
-      "eta": "2026-12-22",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-22"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "02 먼슬리 가로형 · 화이트",
-      "eta": "2026-12-22",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-22"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "04 위클리 가로형 · 내추럴",
-      "eta": "2026-12-22",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-22"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "06 그리드 노트 · 내추럴",
-      "eta": "2026-12-22",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-22"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "07 먼슬리 트래커 가로형 · 내추럴",
-      "eta": "2026-12-22",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-22"
-    },
-    {
-      "product": "A8 5공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
-      "option": "09 데일리 가로형 · 내추럴",
-      "eta": "2026-12-22",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-22"
     },
     {
       "product": "핸디 타공기 (4mm)",
