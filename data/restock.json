@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T07:31:12+09:00",
+  "updated": "2026-12-28T07:36:19+09:00",
   "items": [
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -148,22 +148,6 @@
     {
       "product": "A7 6공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
-      "option": "01 먼슬리 · 화이트",
-      "eta": "2026-12-30",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 6공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
-      "option": "06 먼슬리 트래커 가로형 · 화이트",
-      "eta": "2026-12-30",
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "A7 6공 속지 - Olive green",
-      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
       "option": "07 하프 데일리 · 내추럴",
       "eta": "2026-12-30",
       "memo": "",
@@ -231,7 +215,8 @@
       "option": "03 위클리 · 화이트",
       "eta": "2026-12-31",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-28"
     },
     {
       "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -335,7 +320,8 @@
       "option": "Grid",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-28"
     },
     {
       "product": "모듈러 다이어리 속지 - 리딩 아카이브",
