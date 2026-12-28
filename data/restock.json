@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T12:26:05+09:00",
+  "updated": "2026-12-28T14:14:42+09:00",
   "items": [
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -79,7 +79,8 @@
       "option": "10 데일리 시퀀스 · 화이트",
       "eta": "2026-12-28",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-28"
     },
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -95,7 +96,8 @@
       "option": "12 먼슬리 가로형 Ⅱ · 화이트",
       "eta": "2026-12-28",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-28"
     },
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -111,7 +113,8 @@
       "option": "13 위클리 가로형 Ⅱ · 화이트",
       "eta": "2026-12-28",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-28"
     },
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -127,7 +130,8 @@
       "option": "14 데일리 투두리스트 · 화이트",
       "eta": "2026-12-28",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-28"
     },
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -143,7 +147,8 @@
       "option": "15 북 저널 · 화이트",
       "eta": "2026-12-28",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-28"
     },
     {
       "product": "A7 6공 속지 - Olive green",
