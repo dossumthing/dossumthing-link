@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T14:19:03+09:00",
+  "updated": "2026-12-28T14:19:20+09:00",
   "items": [
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -102,6 +102,22 @@
       "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
       "option": "15 북 저널 · 내추럴",
       "eta": "2026-12-28",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "01 먼슬리 · 화이트",
+      "eta": "2026-12-30",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "06 먼슬리 트래커 가로형 · 화이트",
+      "eta": "2026-12-30",
       "memo": "",
       "status": "waiting"
     },
@@ -262,6 +278,22 @@
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "10 데일리 투두리스트 · 화이트",
       "eta": "2027-01-04",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "03 위클리 · 화이트",
+      "eta": "2027-01-05",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
+      "url": "https://smartstore.naver.com/dossumthing/products/13785757208",
+      "option": "04 위클리 리스트 가로형 · 화이트",
+      "eta": "2027-01-05",
       "memo": "",
       "status": "waiting"
     },
