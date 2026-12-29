@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T16:07:39+09:00",
+  "updated": "2026-12-29T16:28:54+09:00",
   "items": [
     {
       "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -7,7 +7,8 @@
       "option": "05 데일리 라인",
       "eta": "2026-12-29",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-29"
     },
     {
       "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
@@ -15,7 +16,8 @@
       "option": "06 데일리 가로형",
       "eta": "2026-12-29",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2026-12-29"
     },
     {
       "product": "A7 6공 속지 - Olive green",
