@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T07:13:56+09:00",
+  "updated": "2026-12-31T07:44:12+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -188,6 +188,14 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "10 데일리 투두리스트 · 내추럴",
+      "eta": "2027-01-06",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "10 데일리 투두리스트 · 화이트",
       "eta": "2027-01-06",
       "memo": "",
@@ -199,7 +207,7 @@
       "option": "",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "renewal"
     },
     {
       "product": "모듈러 다이어리 속지 - 데일리 시퀀스",
@@ -207,7 +215,7 @@
       "option": "",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "renewal"
     },
     {
       "product": "모듈러 다이어리 속지 - 데일리 포커스 플래너",
@@ -215,31 +223,23 @@
       "option": "",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "renewal"
     },
     {
       "product": "모듈러 다이어리 속지 - 데일리 플로우 저널",
       "url": "https://smartstore.naver.com/dossumthing/products/12421721469",
-      "option": "Blank",
+      "option": "",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "renewal"
     },
     {
       "product": "모듈러 다이어리 속지 - 리딩 아카이브",
       "url": "https://smartstore.naver.com/dossumthing/products/12421840390",
-      "option": "Book index",
-      "eta": null,
-      "memo": "",
-      "status": "waiting"
-    },
-    {
-      "product": "모듈러 다이어리 속지 - 먼슬리 노트",
-      "url": "https://smartstore.naver.com/dossumthing/products/12900820978",
       "option": "",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "renewal"
     },
     {
       "product": "모듈러 다이어리 속지 - 먼슬리 와이드",
@@ -247,7 +247,7 @@
       "option": "",
       "eta": null,
       "memo": "",
-      "status": "waiting"
+      "status": "renewal"
     },
     {
       "product": "모듈러 다이어리 파츠 - PVC 커버",
@@ -258,7 +258,7 @@
       "status": "discontinued"
     },
     {
-      "product": "핸디 타공기 (4mm)",
+      "product": "인덱스 메탈 클립",
       "url": "",
       "option": "",
       "eta": "2026-12-31",
@@ -266,10 +266,10 @@
       "status": "launch"
     },
     {
-      "product": "인덱스 메탈 클립",
+      "product": "핸디 타공기 (4mm)",
       "url": "",
       "option": "",
-      "eta": "2026-12-31",
+      "eta": "2027-01-05",
       "memo": "",
       "status": "launch"
     }
