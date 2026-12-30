@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T07:44:12+09:00",
+  "updated": "2026-12-31T08:48:52+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -258,7 +258,7 @@
       "status": "discontinued"
     },
     {
-      "product": "인덱스 메탈 클립",
+      "product": "핸디 타공기 (4mm)",
       "url": "",
       "option": "",
       "eta": "2026-12-31",
@@ -266,10 +266,10 @@
       "status": "launch"
     },
     {
-      "product": "핸디 타공기 (4mm)",
+      "product": "인덱스 메탈 클립 Cat's ear",
       "url": "",
       "option": "",
-      "eta": "2027-01-05",
+      "eta": "2026-12-31",
       "memo": "",
       "status": "launch"
     }
