@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T11:12:18+09:00",
+  "updated": "2026-12-31T07:13:56+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -256,33 +256,6 @@
       "eta": null,
       "memo": "",
       "status": "discontinued"
-    },
-    {
-      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
-      "option": "05 데일리 라인",
-      "eta": "2026-12-29",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-29"
-    },
-    {
-      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
-      "option": "06 데일리 가로형",
-      "eta": "2026-12-29",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-29"
-    },
-    {
-      "product": "A6 퍼스널 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13800204308",
-      "option": "01 먼슬리",
-      "eta": "2026-12-30",
-      "memo": "",
-      "status": "arrived",
-      "arrived_on": "2026-12-29"
     },
     {
       "product": "핸디 타공기 (4mm)",
