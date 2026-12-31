@@ -1,10 +1,18 @@
 {
-  "updated": "2027-01-01T07:35:15+09:00",
+  "updated": "2027-01-01T08:06:00+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
       "option": "01 먼슬리 · 화이트",
+      "eta": "2027-01-04",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A7 6공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13765792316",
+      "option": "05그리드 노트 · 화이트",
       "eta": "2027-01-04",
       "memo": "",
       "status": "waiting"
