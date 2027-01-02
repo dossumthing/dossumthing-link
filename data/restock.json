@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T14:41:04+09:00",
+  "updated": "2027-01-02T14:59:50+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -239,7 +239,8 @@
       "option": "09 북 저널",
       "eta": "2027-01-07",
       "memo": "",
-      "status": "waiting"
+      "status": "arrived",
+      "arrived_on": "2027-01-02"
     },
     {
       "product": "A7 내로우 6공 속지 - Olive green (파일로팩스, 다빈치, 레이메이)",
