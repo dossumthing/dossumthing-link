@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T19:02:03+09:00",
+  "updated": "2027-01-02T09:04:15+09:00",
   "items": [
     {
       "product": "A7 6공 속지 - Olive green",
@@ -164,6 +164,14 @@
     {
       "product": "A8 5공 속지 - Olive green",
       "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
+      "option": "06 그리드 노트 · 내추럴",
+      "eta": "2027-01-06",
+      "memo": "",
+      "status": "waiting"
+    },
+    {
+      "product": "A8 5공 속지 - Olive green",
+      "url": "https://smartstore.naver.com/dossumthing/products/13866972700",
       "option": "07 먼슬리 트래커 가로형 · 내추럴",
       "eta": "2027-01-06",
       "memo": "",
@@ -288,24 +296,6 @@
       "eta": null,
       "memo": "",
       "status": "discontinued"
-    },
-    {
-      "product": "핸디 타공기 (4mm)",
-      "url": "https://smartstore.naver.com/dossumthing/products/13986982540",
-      "option": "",
-      "eta": "2026-12-31",
-      "memo": "",
-      "status": "launch",
-      "opened_on": "2026-12-31"
-    },
-    {
-      "product": "인덱스 메탈 클립 Cat's ear",
-      "url": "https://smartstore.naver.com/dossumthing/products/13985075695",
-      "option": "",
-      "eta": "2026-12-31",
-      "memo": "",
-      "status": "launch",
-      "opened_on": "2026-12-31"
     }
   ]
 }
